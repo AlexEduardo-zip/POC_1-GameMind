@@ -29,7 +29,7 @@ Aplicativo desktop (PySide6) que lê capturas e clipes de um jogo (OCR + IA opci
 ## Como trabalhar aqui
 - Edite código com a ferramenta Edit. Scripts Python em heredoc para substituir trechos quebram com `\n` e aspas (aconteceu várias vezes); use-os só para trocas simples, sem escapes.
 - Comandos longos (avaliações, `ollama pull`) em segundo plano; não reler arquivos que acabou de editar.
-- Não commitar sem pedido. `data/raw/` e as saídas de `eval/` (predições, resultados, vaults) são ignorados pelo git, menos as da rodada geral (`all`), versionadas como referência.
+- Não commitar sem pedido. `data/raw/` (menos `escopo_reduzido/`, as 15 capturas do teste) e as saídas de `eval/` (predições, resultados, vaults) são ignorados pelo git, menos as da rodada geral (`all`), versionadas como referência.
 
 ## Documentação — curta
 - Cada assunto tem um lugar só: `docs/visao-geral.md` (linguagem simples e resultados), `docs/arquitetura.md` (técnico), `docs/proximos-passos.md` (pendências), `docs/diario.md` (histórico). Aponte para o documento em vez de repetir.
