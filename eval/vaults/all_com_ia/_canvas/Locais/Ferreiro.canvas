@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  {
+   "id": "f6db5c5be8546427",
+   "type": "file",
+   "file": "Locais/Ferreiro.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "7070a201306ba4cf",
+   "type": "file",
+   "file": "_midia/img_093_mapa.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "40f949bde875bbf5",
+   "type": "file",
+   "file": "Locais/Pomar Branco.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "c8df43a797c2c7a4",
+   "type": "file",
+   "file": "Criaturas/Monstro de Pomar Branco.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "7a7660387ad9a1d5",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "59db56b46c9130d8",
+   "fromNode": "c8df43a797c2c7a4",
+   "fromSide": "left",
+   "toNode": "40f949bde875bbf5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "fica em"
+  }
+ ]
+}

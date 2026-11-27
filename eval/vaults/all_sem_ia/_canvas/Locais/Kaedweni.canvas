@@ -1,0 +1,52 @@
+{
+ "nodes": [
+  {
+   "id": "48cef816f8bc14ac",
+   "type": "file",
+   "file": "Locais/Kaedweni.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "f931d331a2625972",
+   "type": "file",
+   "file": "_midia/img_028_tutorial.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "f11cc2a0a5c66750",
+   "type": "file",
+   "file": "_midia/img_029_tutorial.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "1008213ce2d990a1",
+   "type": "file",
+   "file": "Locais/Cerco.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "ae39e1cf62f2bd50",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

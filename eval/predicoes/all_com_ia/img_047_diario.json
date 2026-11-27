@@ -1,0 +1,63 @@
+{
+  "arquivo": "img_047_diario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR: 'pomar branco'"
+    },
+    {
+      "nome": "Arbusteira",
+      "tipo": "local",
+      "evidencia": "OCR: 'arbusteira'"
+    },
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    },
+    {
+      "nome": "Lilás e Groseleta",
+      "tipo": "missao",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Geralt",
+      "predicado": "participa_de",
+      "objeto": "Lilás e Groseleta",
+      "evidencia": "LLM"
+    },
+    {
+      "sujeito": "Lilás e Groseleta",
+      "predicado": "ocorre_em",
+      "objeto": "Pomar Branco",
+      "evidencia": "LLM"
+    },
+    {
+      "sujeito": "Yennefer",
+      "predicado": "participa_de",
+      "objeto": "Lilás e Groseleta",
+      "evidencia": "LLM"
+    },
+    {
+      "sujeito": "Lilás e Groseleta",
+      "predicado": "ocorre_em",
+      "objeto": "Arbusteira",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

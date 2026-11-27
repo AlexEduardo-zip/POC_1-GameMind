@@ -1,0 +1,53 @@
+{
+ "nodes": [
+  {
+   "id": "5706e1bd05063e93",
+   "type": "file",
+   "file": "Locais/Vizima.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "0cc83e643bd6479f",
+   "type": "file",
+   "file": "_midia/img_066_item.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "5e42c46813fcb405",
+   "type": "file",
+   "file": "Personagens/Yennefer.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "1a586c58203b5a23",
+   "type": "file",
+   "file": "Locais/Arbusteira.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "d0c88a33fcb43829",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_086_escolhas.png",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Grifo",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'grifo'"
+    },
+    {
+      "nome": "Dot",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

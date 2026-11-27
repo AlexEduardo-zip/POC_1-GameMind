@@ -1,0 +1,43 @@
+{
+ "nodes": [
+  {
+   "id": "4514361530b39ac5",
+   "type": "file",
+   "file": "Criaturas/Demônio.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "75b4b24dfa9f2577",
+   "type": "file",
+   "file": "_midia/img_073_quadro_avisos.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "53b24cd9da0ab238",
+   "type": "file",
+   "file": "Personagens/Odolan.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "c849df97af426bdd",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

@@ -1,0 +1,33 @@
+{
+ "nodes": [
+  {
+   "id": "c4e5eabec897fcc6",
+   "type": "file",
+   "file": "Locais/Fala Ancestral.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "ae64b2cf7d275593",
+   "type": "file",
+   "file": "_midia/img_011_glossario.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "9f922fb99ff4492c",
+   "type": "file",
+   "file": "_midia/img_060_glossario.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  }
+ ],
+ "edges": []
+}

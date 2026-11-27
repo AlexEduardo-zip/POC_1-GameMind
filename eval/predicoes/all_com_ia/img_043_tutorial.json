@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_043_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer'"
+    },
+    {
+      "nome": "Lilás e Grosella",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "arquivo": "img_066_item.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Arbusteira",
+      "tipo": "local",
+      "evidencia": "OCR: 'arbusteira'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

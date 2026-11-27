@@ -1,0 +1,25 @@
+{
+  "arquivo": "img_001_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    },
+    {
+      "nome": "The Witcher 3: Wild Hunt",
+      "tipo": "missao",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "The Witcher 3: Wild Hunt",
+      "predicado": "ocorre_em",
+      "objeto": "Kaer Morhen",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

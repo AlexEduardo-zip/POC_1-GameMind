@@ -1,0 +1,23 @@
+{
+  "arquivo": "vid_033_dialogo.mp4",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Grifo",
+      "tipo": "criatura",
+      "evidencia": "OCR em 3 quadro(s)"
+    },
+    {
+      "nome": "Lena",
+      "tipo": "personagem",
+      "evidencia": "OCR em 2 quadro(s)"
+    },
+    {
+      "nome": "Nenneke",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

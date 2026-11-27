@@ -1,0 +1,55 @@
+{
+  "arquivo": "img_060_glossario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Yennefer de Vengerberg",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer de vengerberg'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt de rivia'"
+    },
+    {
+      "nome": "Fala Ancestral",
+      "tipo": "local",
+      "evidencia": "OCR: 'fala ancestral'"
+    },
+    {
+      "nome": "Dandelion",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'dandelion'"
+    },
+    {
+      "nome": "Ciri",
+      "tipo": "local",
+      "evidencia": "OCR: 'cirilla'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Lambert",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'lambert'"
+    },
+    {
+      "nome": "Eskel",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'eskel'"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Yennefer de Vengerberg",
+      "predicado": "relacionado_a",
+      "objeto": "Geralt",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

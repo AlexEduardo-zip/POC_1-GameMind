@@ -1,0 +1,23 @@
+{
+	"nodes":[
+		{"id":"35bcecc5f6f2132c","type":"group","x":-570,"y":220,"width":1140,"height":260,"label":"Vistos nas mesmas telas (sem relação afirmada)"},
+		{"id":"01fe0876f4e2d302","type":"file","file":"Personagens/Geralt.md","x":-20,"y":-10,"width":300,"height":80,"color":"4"},
+		{"id":"ebf49523e3c2a008","type":"file","file":"_midia/img_004_dialogo.jpg","x":-420,"y":-286,"width":260,"height":146},
+		{"id":"2b34257611ed47c6","type":"file","file":"_midia/img_009_diario.jpg","x":-140,"y":-286,"width":260,"height":146},
+		{"id":"772f18b07df393ab","type":"file","file":"_midia/img_010_glossario.jpg","x":140,"y":-286,"width":260,"height":146},
+		{"id":"e90d6e76756a29f8","type":"file","file":"_midia/img_011_glossario.jpg","x":420,"y":-286,"width":260,"height":146},
+		{"id":"ee26dc3ddd5915b8","type":"file","file":"Personagens/Vesemir.md","x":-550,"y":240,"width":260,"height":60,"color":"4"},
+		{"id":"7ecb29946f330149","type":"file","file":"Locais/Pomar Branco.md","x":-270,"y":240,"width":260,"height":60,"color":"5"},
+		{"id":"3765849ebd5d8ff4","type":"file","file":"Locais/Reinos do Norte.md","x":-550,"y":320,"width":260,"height":60,"color":"5"},
+		{"id":"685ff98956478e2c","type":"file","file":"Locais/Fala Ancestral.md","x":-550,"y":400,"width":260,"height":60,"color":"5"},
+		{"id":"2d66528b91fbe172","type":"file","file":"Faccoes/Nilfgaard.md","x":10,"y":240,"width":260,"height":60,"color":"2"},
+		{"id":"6cb090ac85866915","type":"file","file":"Locais/Ciri.md","x":290,"y":240,"width":260,"height":60,"color":"5"},
+		{"id":"963b8737d1bbf254","type":"file","file":"Locais/Kaer Morhen.md","x":-270,"y":320,"width":260,"height":60,"color":"5"},
+		{"id":"90689d3d7d821c6d","type":"file","file":"Faccoes/Império Nilfgaardiano.md","x":10,"y":320,"width":260,"height":60,"color":"2"},
+		{"id":"bce5e10a08118694","type":"file","file":"Locais/Arbusteira.md","x":290,"y":320,"width":260,"height":60,"color":"5"},
+		{"id":"9064093602ae79ca","type":"file","file":"Faccoes/Caçada.md","x":-270,"y":400,"width":260,"height":60,"color":"2"},
+		{"id":"d6e9e713b4709ea7","type":"file","file":"Locais/Reinos de Radovid.md","x":10,"y":400,"width":260,"height":60,"color":"5"},
+		{"id":"2293e3a1e4919d29","type":"file","file":"Faccoes/Teméria.md","x":290,"y":400,"width":260,"height":60,"color":"2"}
+	],
+	"edges":[]
+}

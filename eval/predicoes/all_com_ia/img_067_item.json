@@ -1,0 +1,43 @@
+{
+  "arquivo": "img_067_item.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Castelo Real de Vizima",
+      "tipo": "local",
+      "evidencia": "OCR: 'castelo real de vizima'"
+    },
+    {
+      "nome": "Ilhas Skellige",
+      "tipo": "local",
+      "evidencia": "OCR: 'ilhas skellige'"
+    },
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR: 'pomar branco'"
+    },
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    },
+    {
+      "nome": "Novigrad",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'novigrad'"
+    },
+    {
+      "nome": "Velen",
+      "tipo": "local",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Sua Graça, o duque de Berry",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

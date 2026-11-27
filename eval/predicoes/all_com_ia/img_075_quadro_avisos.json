@@ -1,0 +1,23 @@
+{
+  "arquivo": "img_075_quadro_avisos.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Império Nilfgaardiano",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'imperio nilfgaardiano'"
+    },
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR: 'pomar branco'"
+    },
+    {
+      "nome": "Capitão Peter. Saar Gwynleve",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

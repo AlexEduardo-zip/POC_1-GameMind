@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_065_item.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer'"
+    },
+    {
+      "nome": "Carta de Yennefer",
+      "tipo": "item",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

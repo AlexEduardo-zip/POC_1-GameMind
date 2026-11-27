@@ -1,0 +1,13 @@
+{
+  "arquivo": "img_033_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Campo de Batalha",
+      "tipo": "local",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

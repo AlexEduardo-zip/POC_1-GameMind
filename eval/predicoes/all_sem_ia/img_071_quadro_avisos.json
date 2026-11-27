@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_071_quadro_avisos.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Nilfgaard",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'nilfgaard'"
+    },
+    {
+      "nome": "Teméria",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'temeria'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

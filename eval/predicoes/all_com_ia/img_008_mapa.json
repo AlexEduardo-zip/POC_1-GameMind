@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_008_mapa.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    },
+    {
+      "nome": "Ciri",
+      "tipo": "local",
+      "evidencia": "OCR: 'ciri'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  {
+   "id": "d9fc85748f3d85dd",
+   "type": "file",
+   "file": "Personagens/Miloovay.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "380c45be24bf4a6b",
+   "type": "file",
+   "file": "_midia/img_091_mapa.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "31eac67b632a2880",
+   "type": "file",
+   "file": "Locais/Pomar Branco.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "b100c5e015d04545",
+   "type": "file",
+   "file": "Criaturas/Monstro de Pomar Branco.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "063eeec4494f1280",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "b65ed48827982c73",
+   "fromNode": "b100c5e015d04545",
+   "fromSide": "left",
+   "toNode": "31eac67b632a2880",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "fica em"
+  }
+ ]
+}

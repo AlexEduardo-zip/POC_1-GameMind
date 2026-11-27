@@ -1,0 +1,35 @@
+{
+  "arquivo": "img_009_diario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    },
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    },
+    {
+      "nome": "Ciri",
+      "tipo": "local",
+      "evidencia": "OCR: 'ciri'"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Yennefer",
+      "predicado": "localizado_em",
+      "objeto": "Kaer Morhen",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

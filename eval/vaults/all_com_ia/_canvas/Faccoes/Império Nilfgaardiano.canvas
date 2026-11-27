@@ -1,0 +1,158 @@
+{
+ "nodes": [
+  {
+   "id": "3ee9b7f984880377",
+   "type": "file",
+   "file": "Faccoes/Império Nilfgaardiano.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "2"
+  },
+  {
+   "id": "c8eebee4d4e9b4ba",
+   "type": "file",
+   "file": "_midia/img_026_tutorial.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "c49f419339f30e76",
+   "type": "file",
+   "file": "_midia/img_027_tutorial.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "33e68ae0348124b1",
+   "type": "file",
+   "file": "_midia/img_031_tutorial.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "3f50572b9aab8d20",
+   "type": "file",
+   "file": "_midia/img_034_tutorial.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "88e12c06e87172b4",
+   "type": "file",
+   "file": "Locais/Reinos do Norte.md",
+   "x": -550,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "a993fd01555a32dc",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "d6a8ebb5201af615",
+   "type": "file",
+   "file": "Faccoes/Redaniano.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "a738b2a9fdd47be4",
+   "type": "file",
+   "file": "Locais/Pomar Branco.md",
+   "x": 290,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "a59b83fe87fda4f8",
+   "type": "file",
+   "file": "Personagens/Capitão Peter. Saar Gwynleve.md",
+   "x": -550,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "7d28d51b78701179",
+   "type": "file",
+   "file": "Faccoes/Exército Imperial.md",
+   "x": -270,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "f3a69c7d6b9a5f7b",
+   "type": "file",
+   "file": "Personagens/Comandante Peter Saar Gwynleve.md",
+   "x": 10,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "a69fdc6cee4a8b57",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -570,
+   "y": 220,
+   "width": 1140,
+   "height": 180
+  }
+ ],
+ "edges": [
+  {
+   "id": "8e00fd34468a7e40",
+   "fromNode": "a993fd01555a32dc",
+   "fromSide": "left",
+   "toNode": "88e12c06e87172b4",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "fica em"
+  },
+  {
+   "id": "e827244b3c87432c",
+   "fromNode": "a993fd01555a32dc",
+   "fromSide": "right",
+   "toNode": "a738b2a9fdd47be4",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "fica em"
+  },
+  {
+   "id": "499541d911d342f6",
+   "fromNode": "f3a69c7d6b9a5f7b",
+   "fromSide": "left",
+   "toNode": "7d28d51b78701179",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "membro de"
+  }
+ ]
+}

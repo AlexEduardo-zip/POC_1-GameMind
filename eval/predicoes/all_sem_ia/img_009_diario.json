@@ -1,0 +1,23 @@
+{
+  "arquivo": "img_009_diario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    },
+    {
+      "nome": "Ciri",
+      "tipo": "local",
+      "evidencia": "OCR: 'ciri'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

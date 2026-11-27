@@ -1,0 +1,188 @@
+{
+ "nodes": [
+  {
+   "id": "3726ecd60aed7910",
+   "type": "file",
+   "file": "Criaturas/Monstro de Pomar Branco.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "aef2614ecea61f09",
+   "type": "file",
+   "file": "Locais/Pomar Branco.md",
+   "x": 460,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "4a2c3daa177ae3db",
+   "type": "file",
+   "file": "_midia/img_053_mapa.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "f81f1d628922225d",
+   "type": "file",
+   "file": "_midia/img_054_diario.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "2028814bb5ca7916",
+   "type": "file",
+   "file": "_midia/vid_029_mapa_26s.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "9c7fcbb7598a7353",
+   "type": "file",
+   "file": "_midia/img_069_tutorial.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "dab0e26b0c41b625",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -550,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "a4416cc81bb5917f",
+   "type": "file",
+   "file": "Personagens/Yennefer.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "724b27da706665a2",
+   "type": "file",
+   "file": "Criaturas/Grifo.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "79803d438bf0334a",
+   "type": "file",
+   "file": "Faccoes/Nilfgaard.md",
+   "x": 290,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "f38285926ba1d80f",
+   "type": "file",
+   "file": "Locais/Vila Saqueada.md",
+   "x": -550,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "4c0474afdaa21b1f",
+   "type": "file",
+   "file": "Faccoes/Cavaleiros Negros.md",
+   "x": -270,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "312c4241b0582964",
+   "type": "file",
+   "file": "Personagens/Miloovay.md",
+   "x": 10,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "f51b2195c8447159",
+   "type": "file",
+   "file": "Locais/Ponte da Ca Canção, do Des.md",
+   "x": 290,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "2aac2a139ac0975d",
+   "type": "file",
+   "file": "Locais/Ferreiro.md",
+   "x": -550,
+   "y": 400,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "f284e4f6f1cc497e",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -570,
+   "y": 220,
+   "width": 1140,
+   "height": 260
+  }
+ ],
+ "edges": [
+  {
+   "id": "fd96218657c2a91f",
+   "fromNode": "dab0e26b0c41b625",
+   "fromSide": "right",
+   "toNode": "a4416cc81bb5917f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relacionado a"
+  },
+  {
+   "id": "2b341d769756cf3d",
+   "fromNode": "3726ecd60aed7910",
+   "fromSide": "right",
+   "toNode": "aef2614ecea61f09",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "fica em"
+  },
+  {
+   "id": "ccf79d13c641bf79",
+   "fromNode": "dab0e26b0c41b625",
+   "fromSide": "right",
+   "toNode": "aef2614ecea61f09",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "fica em"
+  }
+ ]
+}

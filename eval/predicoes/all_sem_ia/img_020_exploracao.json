@@ -1,0 +1,13 @@
+{
+  "arquivo": "img_020_exploracao.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

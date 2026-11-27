@@ -1,0 +1,43 @@
+{
+ "nodes": [
+  {
+   "id": "765535c63758d988",
+   "type": "file",
+   "file": "Personagens/Angra.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "21f45947bf4c235b",
+   "type": "file",
+   "file": "_midia/img_018_dialogo.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "cfbd4c405c494c87",
+   "type": "file",
+   "file": "Locais/Arbusteira.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "e1dcd1ad60e89bbf",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

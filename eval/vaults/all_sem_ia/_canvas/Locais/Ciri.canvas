@@ -1,0 +1,19 @@
+{
+	"nodes":[
+		{"id":"7ba122c5166867cd","type":"group","x":-570,"y":220,"width":1140,"height":180,"label":"Vistos nas mesmas telas (sem relação afirmada)"},
+		{"id":"7459a114cc64da84","type":"file","file":"Locais/Ciri.md","x":-20,"y":-10,"width":300,"height":80,"color":"5"},
+		{"id":"95c0d236419d4c3f","type":"file","file":"_midia/vid_002_cutscene_24s.jpg","x":-420,"y":-286,"width":258,"height":146},
+		{"id":"44f5caef05ae11f1","type":"file","file":"_midia/vid_003_exploracao_30s.jpg","x":-140,"y":-286,"width":258,"height":146},
+		{"id":"d5eb988d5335ab9d","type":"file","file":"_midia/vid_004_exploracao_30s.jpg","x":140,"y":-286,"width":258,"height":146},
+		{"id":"0f5d7ece74871a98","type":"file","file":"_midia/vid_005_dialogo_30s.jpg","x":420,"y":-286,"width":258,"height":146},
+		{"id":"48edeb53afd8253c","type":"file","file":"Locais/Kaer Morhen.md","x":-550,"y":240,"width":260,"height":60,"color":"5"},
+		{"id":"10385c37b65d0c64","type":"file","file":"Personagens/Vesemir.md","x":-270,"y":240,"width":260,"height":60,"color":"4"},
+		{"id":"9a8e763b4c985c1d","type":"file","file":"Personagens/Geralt.md","x":10,"y":240,"width":260,"height":60,"color":"4"},
+		{"id":"c5b15c279707e455","type":"file","file":"Personagens/Lena.md","x":290,"y":240,"width":260,"height":60,"color":"4"},
+		{"id":"e59e3c1c88b7b44e","type":"file","file":"Locais/Fala Ancestral.md","x":-550,"y":320,"width":260,"height":60,"color":"5"},
+		{"id":"29300fe19c7a2037","type":"file","file":"Faccoes/Caçada.md","x":-270,"y":320,"width":260,"height":60,"color":"2"},
+		{"id":"eb71850389a7256d","type":"file","file":"Locais/Nama.md","x":10,"y":320,"width":260,"height":60,"color":"5"},
+		{"id":"cbf6059eddd6f6ed","type":"file","file":"Personagens/Morhen.md","x":290,"y":320,"width":260,"height":60,"color":"4"}
+	],
+	"edges":[]
+}

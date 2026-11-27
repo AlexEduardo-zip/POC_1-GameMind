@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_051_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Nilfgaard",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'nilfgaard'"
+    },
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

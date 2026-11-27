@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_072_quadro_avisos.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Exército Imperial",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'exercito imperial'"
+    },
+    {
+      "nome": "Império Nilfgaardiano",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'imperio'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

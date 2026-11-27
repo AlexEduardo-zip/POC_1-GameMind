@@ -1,0 +1,48 @@
+{
+  "arquivo": "img_088_diario.png",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Monstro de Pomar Branco",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'monstro de pomar branco'"
+    },
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR: 'pomar branco'"
+    },
+    {
+      "nome": "Arbusteira",
+      "tipo": "local",
+      "evidencia": "OCR: 'arbusteira'"
+    },
+    {
+      "nome": "Nilfgaard",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'nilfgaard'"
+    },
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    },
+    {
+      "nome": "Grifo",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'grifo'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

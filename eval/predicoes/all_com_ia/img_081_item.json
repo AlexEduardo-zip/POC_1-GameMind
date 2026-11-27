@@ -1,0 +1,28 @@
+{
+  "arquivo": "img_081_item.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Comestíveis",
+      "tipo": "item",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Carpeado",
+      "tipo": "item",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Vitalidade",
+      "tipo": "item",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Toxicidade",
+      "tipo": "item",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

@@ -1,0 +1,28 @@
+{
+  "arquivo": "vid_018_dialogo.mp4",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Yennefer de Vengerberg",
+      "tipo": "personagem",
+      "evidencia": "OCR em 1 quadro(s)"
+    },
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR em 1 quadro(s)"
+    },
+    {
+      "nome": "Dandelion",
+      "tipo": "personagem",
+      "evidencia": "OCR em 3 quadro(s)"
+    },
+    {
+      "nome": "Limão Nilfgardiano",
+      "tipo": "item",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

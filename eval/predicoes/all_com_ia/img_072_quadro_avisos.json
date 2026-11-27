@@ -1,0 +1,30 @@
+{
+  "arquivo": "img_072_quadro_avisos.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Exército Imperial",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'exercito imperial'"
+    },
+    {
+      "nome": "Império Nilfgaardiano",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'imperio'"
+    },
+    {
+      "nome": "Comandante Peter Saar Gwynleve",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Comandante Peter Saar Gwynleve",
+      "predicado": "membro_de",
+      "objeto": "Exército Imperial",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

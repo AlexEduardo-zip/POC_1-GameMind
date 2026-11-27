@@ -1,0 +1,25 @@
+{
+  "arquivo": "img_042_dialogo.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Stjepan",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Oxenfurt",
+      "tipo": "local",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Stjepan",
+      "predicado": "localizado_em",
+      "objeto": "Oxenfurt",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

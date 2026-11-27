@@ -1,0 +1,52 @@
+{
+ "nodes": [
+  {
+   "id": "b3e1935a061e905d",
+   "type": "file",
+   "file": "Faccoes/Exército Imperial.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "2"
+  },
+  {
+   "id": "b3c86608dcb63175",
+   "type": "file",
+   "file": "_midia/img_070_quadro_avisos.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "3f93b236f2c35168",
+   "type": "file",
+   "file": "_midia/img_072_quadro_avisos.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "5786a1e73c7a1f7f",
+   "type": "file",
+   "file": "Faccoes/Império Nilfgaardiano.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "3401eeccea142b1e",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

@@ -1,0 +1,70 @@
+{
+ "nodes": [
+  {
+   "id": "71eba6e7e1969d71",
+   "type": "file",
+   "file": "Faccoes/Teméria.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "2"
+  },
+  {
+   "id": "c803093f9f34c437",
+   "type": "file",
+   "file": "_midia/img_021_dialogo.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "dcffc8e09c7474e5",
+   "type": "file",
+   "file": "_midia/vid_009_exploracao_30s.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "e081785f73cb377d",
+   "type": "file",
+   "file": "_midia/vid_011_dialogo_28s.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "a106614a753452d3",
+   "type": "file",
+   "file": "_midia/img_058_glossario.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "d2659256eb597bb2",
+   "type": "file",
+   "file": "Faccoes/Nilfgaard.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "b992252e2eafc04a",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

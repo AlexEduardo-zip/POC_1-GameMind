@@ -1,0 +1,13 @@
+{
+  "arquivo": "img_018_dialogo.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Arbusteira",
+      "tipo": "local",
+      "evidencia": "OCR: 'arbusteira'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

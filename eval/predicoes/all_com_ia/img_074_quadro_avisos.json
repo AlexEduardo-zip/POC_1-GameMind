@@ -1,0 +1,23 @@
+{
+  "arquivo": "img_074_quadro_avisos.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Cavaleiros Negros",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'cavaleiros negros'"
+    },
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR: 'pomar branco'"
+    },
+    {
+      "nome": "Bastien",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

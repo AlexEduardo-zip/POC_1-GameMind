@@ -1,0 +1,28 @@
+{
+  "arquivo": "img_080_exploracao.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Bomar Branco",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Uma Frigideira Nós Tringues",
+      "tipo": "missao",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Pão",
+      "tipo": "item",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Suco de maca",
+      "tipo": "item",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

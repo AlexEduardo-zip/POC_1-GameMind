@@ -1,0 +1,13 @@
+{
+	"nodes":[
+		{"id":"f4140250ded47d3b","type":"group","x":-290,"y":220,"width":580,"height":100,"label":"Vistos nas mesmas telas (sem relação afirmada)"},
+		{"id":"0df92ce80bc9ccdd","type":"file","file":"Locais/Reinos do Norte.md","x":-20,"y":-10,"width":300,"height":80,"color":"5"},
+		{"id":"268e25da7477a800","type":"file","file":"_midia/vid_009_exploracao_30s.jpg","x":-420,"y":-286,"width":258,"height":146},
+		{"id":"0187a3b53244a727","type":"file","file":"_midia/img_022_glossario.jpg","x":-140,"y":-286,"width":260,"height":146},
+		{"id":"56e974851e76648f","type":"file","file":"_midia/img_026_tutorial.jpg","x":140,"y":-286,"width":260,"height":146},
+		{"id":"8212376f26b0fc8b","type":"file","file":"_midia/img_034_tutorial.jpg","x":420,"y":-286,"width":260,"height":146},
+		{"id":"2d4a9db96b4298d2","type":"file","file":"Personagens/Geralt.md","x":-270,"y":240,"width":260,"height":60,"color":"4"},
+		{"id":"3f3f8a948770ad5d","type":"file","file":"Faccoes/Império Nilfgaardiano.md","x":10,"y":240,"width":260,"height":60,"color":"2"}
+	],
+	"edges":[]
+}

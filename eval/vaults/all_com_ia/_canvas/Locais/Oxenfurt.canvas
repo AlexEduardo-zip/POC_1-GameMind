@@ -1,0 +1,44 @@
+{
+ "nodes": [
+  {
+   "id": "b5358dd3aaac262f",
+   "type": "file",
+   "file": "Locais/Oxenfurt.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "2bbd41fbdae2d32b",
+   "type": "file",
+   "file": "Personagens/Stjepan.md",
+   "x": -460,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "275cee9b23078bf4",
+   "type": "file",
+   "file": "_midia/img_042_dialogo.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  }
+ ],
+ "edges": [
+  {
+   "id": "788236e419d308f0",
+   "fromNode": "2bbd41fbdae2d32b",
+   "fromSide": "right",
+   "toNode": "b5358dd3aaac262f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "fica em"
+  }
+ ]
+}

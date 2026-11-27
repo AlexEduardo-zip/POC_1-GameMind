@@ -1,0 +1,32 @@
+{
+	"nodes":[
+		{"id":"7d137a9c8c27fc43","type":"group","x":-570,"y":380,"width":1140,"height":260,"label":"Vistos nas mesmas telas (sem relação afirmada)"},
+		{"id":"e672612502149436","type":"file","file":"Locais/Pomar Branco.md","x":-20,"y":-10,"width":300,"height":80,"color":"5"},
+		{"id":"04347b62fe66985e","type":"file","file":"Personagens/Geralt.md","x":-460,"y":-40,"width":260,"height":60,"color":"4"},
+		{"id":"5d4b8512df804674","type":"file","file":"Criaturas/Monstro de Pomar Branco.md","x":-460,"y":40,"width":260,"height":60,"color":"#8d6e63"},
+		{"id":"6385886fdbe42c88","type":"file","file":"Itens/Lilás e Groseleta.md","x":0,"y":220,"width":260,"height":60,"color":"3"},
+		{"id":"49eab680fbfec480","type":"file","file":"_midia/vid_010_exploracao_30s.jpg","x":-420,"y":-306,"width":258,"height":146},
+		{"id":"7747f2229f472188","type":"file","file":"_midia/img_047_diario.jpg","x":-140,"y":-306,"width":260,"height":146},
+		{"id":"2676c8883443ed66","type":"file","file":"_midia/img_053_mapa.jpg","x":140,"y":-306,"width":260,"height":146},
+		{"id":"acd5de0c713e0db3","type":"file","file":"_midia/img_054_diario.jpg","x":420,"y":-306,"width":260,"height":146},
+		{"id":"c1faf687bb361c2c","type":"file","file":"Faccoes/Cavaleiros Negros.md","x":-550,"y":400,"width":260,"height":60,"color":"2"},
+		{"id":"0ce55d0387b8e418","type":"file","file":"Personagens/Yennefer.md","x":-270,"y":400,"width":260,"height":60,"color":"4"},
+		{"id":"42a3bd84073cbbb8","type":"file","file":"Criaturas/Grifo.md","x":10,"y":400,"width":260,"height":60,"color":"#8d6e63"},
+		{"id":"6df96b6a3bdc77bd","type":"file","file":"Faccoes/Nilfgaard.md","x":290,"y":400,"width":260,"height":60,"color":"2"},
+		{"id":"e0a419d8612cf31d","type":"file","file":"Locais/Vila Saqueada.md","x":-550,"y":480,"width":260,"height":60,"color":"5"},
+		{"id":"8d18f309675f1b7a","type":"file","file":"Faccoes/Império Nilfgaardiano.md","x":-270,"y":480,"width":260,"height":60,"color":"2"},
+		{"id":"81b74558ac27b59f","type":"file","file":"Personagens/Capitão Peter. Saar Gwynleve.md","x":10,"y":480,"width":260,"height":60,"color":"4"},
+		{"id":"0d68e311d9052a20","type":"file","file":"Personagens/Bastien.md","x":290,"y":480,"width":260,"height":60,"color":"4"},
+		{"id":"178b11b386e40a55","type":"file","file":"Personagens/Miloovay.md","x":-550,"y":560,"width":260,"height":60,"color":"4"},
+		{"id":"96ba84cb4299694f","type":"file","file":"Locais/Ponte da Ca Canção, do Des.md","x":-270,"y":560,"width":260,"height":60,"color":"5"},
+		{"id":"ea7fcb62dcc71867","type":"file","file":"Locais/Ferreiro.md","x":10,"y":560,"width":260,"height":60,"color":"5"}
+	],
+	"edges":[
+		{"id":"fb32b4aba150e815","fromNode":"04347b62fe66985e","fromSide":"right","toNode":"6385886fdbe42c88","toSide":"left","label":"participa de"},
+		{"id":"f9217b46152c074f","fromNode":"6385886fdbe42c88","fromSide":"top","toNode":"e672612502149436","toSide":"bottom","label":"ocorre em"},
+		{"id":"c873aa3e5b05a20b","fromNode":"0ce55d0387b8e418","fromSide":"right","toNode":"6385886fdbe42c88","toSide":"left","label":"participa de"},
+		{"id":"0ab0d9ed6a132588","fromNode":"04347b62fe66985e","fromSide":"bottom","toNode":"0ce55d0387b8e418","toSide":"top","label":"relacionado a"},
+		{"id":"1d1279a60caa77a7","fromNode":"5d4b8512df804674","fromSide":"right","toNode":"e672612502149436","toSide":"left","label":"fica em"},
+		{"id":"fbf95563de70292e","fromNode":"04347b62fe66985e","fromSide":"right","toNode":"e672612502149436","toSide":"left","label":"fica em"}
+	]
+}

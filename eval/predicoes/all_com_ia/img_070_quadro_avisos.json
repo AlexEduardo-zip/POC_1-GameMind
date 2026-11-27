@@ -1,0 +1,35 @@
+{
+  "arquivo": "img_070_quadro_avisos.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Exército Imperial",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'exercito imperial'"
+    },
+    {
+      "nome": "Odrin",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Kaedwen",
+      "tipo": "local",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Rei Henselt",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Odrin",
+      "predicado": "membro_de",
+      "objeto": "Exército Imperial",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

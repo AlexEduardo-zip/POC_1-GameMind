@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"91c86b6d2e9861fe","type":"group","x":-570,"y":220,"width":1140,"height":260,"label":"Vistos nas mesmas telas (sem relação afirmada)"},
+		{"id":"79106fe7689234a4","type":"file","file":"Criaturas/Grifo.md","x":-20,"y":-10,"width":300,"height":80,"color":"#8d6e63"},
+		{"id":"e1b6c1f687f406fd","type":"file","file":"Locais/Floresta Vulpina.md","x":460,"y":0,"width":260,"height":60,"color":"5"},
+		{"id":"e8e7587e2b744590","type":"file","file":"_midia/img_022_glossario.jpg","x":-420,"y":-286,"width":260,"height":146},
+		{"id":"c1ae9331635127b5","type":"file","file":"_midia/vid_010_exploracao_30s.jpg","x":-140,"y":-286,"width":258,"height":146},
+		{"id":"1f00f07f082fc68d","type":"file","file":"_midia/vid_012_dialogo_22s.jpg","x":140,"y":-286,"width":258,"height":146},
+		{"id":"6b05db52f5a6b208","type":"file","file":"_midia/vid_013_dialogo_30s.jpg","x":420,"y":-286,"width":258,"height":146},
+		{"id":"ecae49db1e0f4e32","type":"file","file":"Locais/Tomira.md","x":-550,"y":240,"width":260,"height":60,"color":"5"},
+		{"id":"d67c3ae92fea4aa6","type":"file","file":"Personagens/COMDINAAGO.md","x":-550,"y":320,"width":260,"height":60,"color":"4"},
+		{"id":"3d5df7db7c1de302","type":"file","file":"Locais/Pomar Branco.md","x":-550,"y":400,"width":260,"height":60,"color":"5"},
+		{"id":"a4056e2811a60e66","type":"file","file":"Faccoes/Cavaleiros Negros.md","x":-270,"y":240,"width":260,"height":60,"color":"2"},
+		{"id":"97df063ab356c701","type":"file","file":"Personagens/Lena.md","x":10,"y":240,"width":260,"height":60,"color":"4"},
+		{"id":"e71a20f9e8b7e610","type":"file","file":"Personagens/Dot.md","x":290,"y":240,"width":260,"height":60,"color":"4"},
+		{"id":"0660441fa4e6e8d6","type":"file","file":"Faccoes/Nilfgaard.md","x":-270,"y":320,"width":260,"height":60,"color":"2"},
+		{"id":"d9da00e6b4d26bf1","type":"file","file":"Personagens/Yennefer.md","x":10,"y":320,"width":260,"height":60,"color":"4"},
+		{"id":"75a284587c15b445","type":"file","file":"Personagens/Geralt.md","x":290,"y":320,"width":260,"height":60,"color":"4"},
+		{"id":"e7c7477cf5ff30ac","type":"file","file":"Criaturas/Monstro de Pomar Branco.md","x":-270,"y":400,"width":260,"height":60,"color":"#8d6e63"},
+		{"id":"ae9c35b461ed69c4","type":"file","file":"Criaturas/Exércitos.md","x":10,"y":400,"width":260,"height":60,"color":"#8d6e63"},
+		{"id":"921a6d195b69d405","type":"file","file":"Personagens/Mislav.md","x":290,"y":400,"width":260,"height":60,"color":"4"}
+	],
+	"edges":[
+		{"id":"8b78e90898e2ec95","fromNode":"75a284587c15b445","fromSide":"left","toNode":"d9da00e6b4d26bf1","toSide":"right","label":"relacionado a"},
+		{"id":"74f4b6c7919f7f6c","fromNode":"79106fe7689234a4","fromSide":"right","toNode":"e1b6c1f687f406fd","toSide":"left","label":"fica em"},
+		{"id":"e88fbe6c08999cc6","fromNode":"e7c7477cf5ff30ac","fromSide":"left","toNode":"3d5df7db7c1de302","toSide":"right","label":"fica em"},
+		{"id":"25521e222806feea","fromNode":"75a284587c15b445","fromSide":"left","toNode":"3d5df7db7c1de302","toSide":"right","label":"fica em"}
+	]
+}

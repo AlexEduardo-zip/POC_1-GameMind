@@ -1,0 +1,43 @@
+{
+ "nodes": [
+  {
+   "id": "1b124c3579c0a19d",
+   "type": "file",
+   "file": "Personagens/ÁAaer MOMEN.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "976466dc01da6ccc",
+   "type": "file",
+   "file": "_midia/img_084_escolhas.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "e189d74314a7e810",
+   "type": "file",
+   "file": "Locais/Kaer Morhen.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "a65257529d6c304a",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

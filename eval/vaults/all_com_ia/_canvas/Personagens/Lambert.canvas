@@ -1,0 +1,71 @@
+{
+ "nodes": [
+  {
+   "id": "84232a6359af75e2",
+   "type": "file",
+   "file": "Personagens/Lambert.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "283bca7850cf2f89",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -460,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "8a3b6ec5f4211b0b",
+   "type": "file",
+   "file": "_midia/img_057_glossario.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "5a328af3eda59797",
+   "type": "file",
+   "file": "_midia/img_058_glossario.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "3ae603298266884c",
+   "type": "file",
+   "file": "_midia/img_059_glossario.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "80563387bfa861ac",
+   "type": "file",
+   "file": "_midia/img_060_glossario.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  }
+ ],
+ "edges": [
+  {
+   "id": "5488d6e414b6fab4",
+   "fromNode": "283bca7850cf2f89",
+   "fromSide": "right",
+   "toNode": "84232a6359af75e2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relacionado a"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_031_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Império Nilfgaardiano",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'imperio nilfgaardiano'"
+    },
+    {
+      "nome": "Redaniano",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

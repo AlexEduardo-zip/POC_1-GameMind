@@ -1,0 +1,28 @@
+{
+  "arquivo": "img_057_glossario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt de rivia'"
+    },
+    {
+      "nome": "Ciri",
+      "tipo": "local",
+      "evidencia": "OCR: 'cirilla'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Caçada",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'cacada'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

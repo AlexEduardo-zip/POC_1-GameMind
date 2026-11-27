@@ -1,0 +1,140 @@
+{
+ "nodes": [
+  {
+   "id": "e672612502149436",
+   "type": "file",
+   "file": "Locais/Pomar Branco.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "49eab680fbfec480",
+   "type": "file",
+   "file": "_midia/vid_010_exploracao_30s.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "7747f2229f472188",
+   "type": "file",
+   "file": "_midia/img_047_diario.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "2676c8883443ed66",
+   "type": "file",
+   "file": "_midia/img_053_mapa.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "acd5de0c713e0db3",
+   "type": "file",
+   "file": "_midia/img_054_diario.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "04347b62fe66985e",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -550,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "6df96b6a3bdc77bd",
+   "type": "file",
+   "file": "Faccoes/Nilfgaard.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "c1faf687bb361c2c",
+   "type": "file",
+   "file": "Faccoes/Cavaleiros Negros.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "da234cbf21722f8d",
+   "type": "file",
+   "file": "Locais/Ponte da Canção do Dêsalento.md",
+   "x": 290,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "2c18c9b8aba18d55",
+   "type": "file",
+   "file": "Personagens/Vesemir.md",
+   "x": -550,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "8d18f309675f1b7a",
+   "type": "file",
+   "file": "Faccoes/Império Nilfgaardiano.md",
+   "x": -270,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "61aef826ff14ac75",
+   "type": "file",
+   "file": "Locais/Vila Sesáeada.md",
+   "x": 10,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "d21e052b02cdd13b",
+   "type": "file",
+   "file": "Locais/Arbusteira.md",
+   "x": 290,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "7d137a9c8c27fc43",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -570,
+   "y": 220,
+   "width": 1140,
+   "height": 180
+  }
+ ],
+ "edges": []
+}

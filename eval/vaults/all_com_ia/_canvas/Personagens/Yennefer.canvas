@@ -1,0 +1,37 @@
+{
+	"nodes":[
+		{"id":"d565a027caf32010","type":"group","x":-570,"y":380,"width":1140,"height":260,"label":"Vistos nas mesmas telas (sem relação afirmada)"},
+		{"id":"4721cbfd40b65537","type":"file","file":"Locais/Arbusteira.md","x":290,"y":480,"width":260,"height":60,"color":"5"},
+		{"id":"c12d99b87a4ec388","type":"file","file":"Personagens/Yennefer.md","x":-20,"y":-10,"width":300,"height":80,"color":"4"},
+		{"id":"dfce0385d783b025","type":"file","file":"Personagens/Geralt.md","x":-460,"y":0,"width":260,"height":60,"color":"4"},
+		{"id":"624228bc596e5826","type":"file","file":"Faccoes/Nilfgaard.md","x":-550,"y":400,"width":260,"height":60,"color":"2"},
+		{"id":"0608aa05e79f74c7","type":"file","file":"Locais/Kaer Morhen.md","x":460,"y":0,"width":260,"height":60,"color":"5"},
+		{"id":"2c8daee65dd61642","type":"file","file":"_midia/vid_003_exploracao_30s.jpg","x":-420,"y":-286,"width":258,"height":146},
+		{"id":"d871218dccfed617","type":"file","file":"_midia/img_009_diario.jpg","x":-140,"y":-286,"width":260,"height":146},
+		{"id":"aaa5f83512117dda","type":"file","file":"_midia/img_012_glossario.jpg","x":140,"y":-286,"width":260,"height":146},
+		{"id":"8dbe8daff8ff7957","type":"file","file":"_midia/vid_008_escolhas_30s.jpg","x":420,"y":-286,"width":258,"height":146},
+		{"id":"3d4e523c13aa25aa","type":"file","file":"Itens/Carta de Yennefer.md","x":-550,"y":480,"width":260,"height":60,"color":"3"},
+		{"id":"628d8ef63050787a","type":"file","file":"Locais/Continente.md","x":290,"y":560,"width":260,"height":60,"color":"5"},
+		{"id":"7a5d130da3d6e1ab","type":"file","file":"Itens/Lilás e Groseleta.md","x":0,"y":220,"width":260,"height":60,"color":"3"},
+		{"id":"5fba06807e8a4ebd","type":"file","file":"Personagens/Lilás e Grosella.md","x":-270,"y":400,"width":260,"height":60,"color":"4"},
+		{"id":"42516ee8f66f51ef","type":"file","file":"Locais/Ciri.md","x":10,"y":400,"width":260,"height":60,"color":"5"},
+		{"id":"d1c93892bfc71ca6","type":"file","file":"Criaturas/Grifo.md","x":-270,"y":480,"width":260,"height":60,"color":"#8d6e63"},
+		{"id":"f7e7f0c961da9a77","type":"file","file":"Locais/Pomar Branco.md","x":10,"y":480,"width":260,"height":60,"color":"5"},
+		{"id":"fc324eb2db806119","type":"file","file":"Criaturas/Monstro de Pomar Branco.md","x":-550,"y":560,"width":260,"height":60,"color":"#8d6e63"},
+		{"id":"0b01841686605ed9","type":"file","file":"Personagens/Dandelion.md","x":-270,"y":560,"width":260,"height":60,"color":"4"},
+		{"id":"c8b05b85963fe384","type":"file","file":"Itens/Baralho de Gwent.md","x":10,"y":560,"width":260,"height":60,"color":"3"},
+		{"id":"f053ad6a482ea94b","type":"file","file":"Personagens/Sento.md","x":290,"y":400,"width":260,"height":60,"color":"4"}
+	],
+	"edges":[
+		{"id":"fc97efd3b0cf7161","fromNode":"c12d99b87a4ec388","fromSide":"right","toNode":"0608aa05e79f74c7","toSide":"left","label":"fica em"},
+		{"id":"a91f06a6b6b19771","fromNode":"42516ee8f66f51ef","fromSide":"right","toNode":"0608aa05e79f74c7","toSide":"left","label":"parte de"},
+		{"id":"adad76bbe6060ebf","fromNode":"dfce0385d783b025","fromSide":"right","toNode":"7a5d130da3d6e1ab","toSide":"left","label":"participa de"},
+		{"id":"5f832332b1a09cfd","fromNode":"7a5d130da3d6e1ab","fromSide":"bottom","toNode":"f7e7f0c961da9a77","toSide":"top","label":"ocorre em"},
+		{"id":"fca4b7db310caeb0","fromNode":"c12d99b87a4ec388","fromSide":"bottom","toNode":"7a5d130da3d6e1ab","toSide":"top","label":"participa de"},
+		{"id":"16a05ca7c6b9a0a4","fromNode":"7a5d130da3d6e1ab","fromSide":"right","toNode":"4721cbfd40b65537","toSide":"left","label":"ocorre em"},
+		{"id":"31a1df884b39ce57","fromNode":"dfce0385d783b025","fromSide":"right","toNode":"c12d99b87a4ec388","toSide":"left","label":"relacionado a"},
+		{"id":"3f96c89612953678","fromNode":"fc324eb2db806119","fromSide":"right","toNode":"f7e7f0c961da9a77","toSide":"left","label":"fica em"},
+		{"id":"cf884baf5ba440e7","fromNode":"dfce0385d783b025","fromSide":"right","toNode":"0608aa05e79f74c7","toSide":"left","label":"fica em"},
+		{"id":"763a5400eff9a8a8","fromNode":"dfce0385d783b025","fromSide":"bottom","toNode":"f7e7f0c961da9a77","toSide":"top","label":"fica em"}
+	]
+}

@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  {
+   "id": "429906141922cfb8",
+   "type": "file",
+   "file": "Personagens/Comandante Peter Saar Gwynleve.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "a38acd4a83c29a06",
+   "type": "file",
+   "file": "Faccoes/Exército Imperial.md",
+   "x": -460,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "129dce671c9eef1d",
+   "type": "file",
+   "file": "_midia/img_072_quadro_avisos.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "a3de702ee6b7218f",
+   "type": "file",
+   "file": "Faccoes/Império Nilfgaardiano.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "d47e0aadab538dc2",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "1e368851a8525644",
+   "fromNode": "429906141922cfb8",
+   "fromSide": "left",
+   "toNode": "a38acd4a83c29a06",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "membro de"
+  }
+ ]
+}

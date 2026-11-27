@@ -1,0 +1,44 @@
+{
+ "nodes": [
+  {
+   "id": "f2762576a290ea74",
+   "type": "file",
+   "file": "Personagens/Odrin.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "44c3f874cb17a2c3",
+   "type": "file",
+   "file": "Faccoes/Exército Imperial.md",
+   "x": -460,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "07a9ea257dad7bda",
+   "type": "file",
+   "file": "_midia/img_070_quadro_avisos.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  }
+ ],
+ "edges": [
+  {
+   "id": "c4ad8d803c19eb2e",
+   "fromNode": "f2762576a290ea74",
+   "fromSide": "left",
+   "toNode": "44c3f874cb17a2c3",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "membro de"
+  }
+ ]
+}

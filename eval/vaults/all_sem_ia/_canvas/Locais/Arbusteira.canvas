@@ -1,0 +1,100 @@
+{
+ "nodes": [
+  {
+   "id": "c037e35cdc747a81",
+   "type": "file",
+   "file": "Locais/Arbusteira.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "d1fc4418a8819479",
+   "type": "file",
+   "file": "_midia/img_018_dialogo.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "7ac59c5057c974c1",
+   "type": "file",
+   "file": "_midia/vid_014_dialogo_18s.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "27d39f27b7495c1f",
+   "type": "file",
+   "file": "_midia/img_047_diario.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "5dcd0c285a657b21",
+   "type": "file",
+   "file": "_midia/img_066_item.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "1d3661c31764866e",
+   "type": "file",
+   "file": "Personagens/Vesemir.md",
+   "x": -550,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "5b932cc8b194fcd7",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "e52283e251bb6234",
+   "type": "file",
+   "file": "Locais/Pomar Branco.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "9a270a88eeb3c1c4",
+   "type": "file",
+   "file": "Faccoes/Nilfgaard.md",
+   "x": 290,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "1e27c5bc33ceb56a",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -570,
+   "y": 220,
+   "width": 1140,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

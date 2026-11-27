@@ -1,0 +1,33 @@
+{
+  "arquivo": "img_010_glossario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt de rivia'"
+    },
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    },
+    {
+      "nome": "Ciri",
+      "tipo": "local",
+      "evidencia": "OCR: 'cirilla'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Nama",
+      "tipo": "local",
+      "evidencia": "OCR: 'nama'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

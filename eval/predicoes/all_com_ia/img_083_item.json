@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_083_item.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Carpeado",
+      "tipo": "item",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Macas assadas",
+      "tipo": "item",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "arquivo": "img_001_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

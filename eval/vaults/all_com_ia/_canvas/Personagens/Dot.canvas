@@ -1,0 +1,43 @@
+{
+ "nodes": [
+  {
+   "id": "b7fa961a7501254e",
+   "type": "file",
+   "file": "Personagens/Dot.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "f3a43f26da3dd8f3",
+   "type": "file",
+   "file": "_midia/img_086_escolhas.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "5d8d28c1e91a79f5",
+   "type": "file",
+   "file": "Criaturas/Grifo.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "1117c68b419b0f83",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

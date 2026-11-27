@@ -1,0 +1,44 @@
+{
+ "nodes": [
+  {
+   "id": "b4c5d98d24001edf",
+   "type": "file",
+   "file": "Locais/Ellander.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "0a883327a9591b49",
+   "type": "file",
+   "file": "Locais/Templo de Melitele.md",
+   "x": 460,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "f94b925ad9365a2a",
+   "type": "file",
+   "file": "_midia/vid_032_dialogo_30s.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  }
+ ],
+ "edges": [
+  {
+   "id": "3bcf8ceabf4a46bb",
+   "fromNode": "0a883327a9591b49",
+   "fromSide": "left",
+   "toNode": "b4c5d98d24001edf",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "parte de"
+  }
+ ]
+}

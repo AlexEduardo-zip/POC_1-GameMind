@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  {
+   "id": "2a3c6f29719ce4f1",
+   "type": "file",
+   "file": "Locais/Ponte da Ca Canção, do Des.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "48d41455ea70436c",
+   "type": "file",
+   "file": "_midia/img_092_mapa.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "47e6d148f0ec1085",
+   "type": "file",
+   "file": "Locais/Pomar Branco.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "ef69edda13a29977",
+   "type": "file",
+   "file": "Criaturas/Monstro de Pomar Branco.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "87c90ccf34165c32",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "60db88989c5aa368",
+   "fromNode": "ef69edda13a29977",
+   "fromSide": "left",
+   "toNode": "47e6d148f0ec1085",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "fica em"
+  }
+ ]
+}

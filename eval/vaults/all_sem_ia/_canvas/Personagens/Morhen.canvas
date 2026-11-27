@@ -1,0 +1,53 @@
+{
+ "nodes": [
+  {
+   "id": "5e048cd58e3d4304",
+   "type": "file",
+   "file": "Personagens/Morhen.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "d3f53563ac01b2e1",
+   "type": "file",
+   "file": "_midia/vid_008_escolhas_30s.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "3a3da51a83b9cbc5",
+   "type": "file",
+   "file": "Locais/Ciri.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "800f1e7d97b8c7de",
+   "type": "file",
+   "file": "Locais/Kaer Morhen.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "520c9e8344ebc9c0",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

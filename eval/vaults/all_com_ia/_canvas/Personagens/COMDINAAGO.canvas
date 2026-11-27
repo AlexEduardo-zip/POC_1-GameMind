@@ -1,0 +1,43 @@
+{
+ "nodes": [
+  {
+   "id": "d2fa2793e5158852",
+   "type": "file",
+   "file": "Personagens/COMDINAAGO.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "0b0c79efbeddbfaf",
+   "type": "file",
+   "file": "_midia/img_087_escolhas.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "651a30090207bca7",
+   "type": "file",
+   "file": "Criaturas/Grifo.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "d849135c9a99b3f6",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

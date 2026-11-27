@@ -1,0 +1,28 @@
+{
+  "arquivo": "img_021_dialogo.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Reinos de Radovid",
+      "tipo": "local",
+      "evidencia": "OCR: 'reinos de radovid'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Teméria",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'temeria'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

@@ -1,0 +1,71 @@
+{
+ "nodes": [
+  {
+   "id": "994060cd43adb735",
+   "type": "file",
+   "file": "Personagens/Novigrad.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "6749e07bb90aa7a9",
+   "type": "file",
+   "file": "_midia/vid_016_dialogo_30s.jpg",
+   "x": -280,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "2aec69ceb8980670",
+   "type": "file",
+   "file": "_midia/vid_017_dialogo_30s.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "8b32b578cd583a47",
+   "type": "file",
+   "file": "_midia/img_067_item.jpg",
+   "x": 280,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "14cd33de21fc341d",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "e1aa62e253e79756",
+   "type": "file",
+   "file": "Faccoes/Nilfgaard.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "2"
+  },
+  {
+   "id": "2e575f5899d4f15a",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

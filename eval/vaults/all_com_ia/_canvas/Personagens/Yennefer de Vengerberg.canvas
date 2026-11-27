@@ -1,0 +1,109 @@
+{
+ "nodes": [
+  {
+   "id": "24791761f3e2bd18",
+   "type": "file",
+   "file": "Personagens/Yennefer de Vengerberg.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "6a9695d168730330",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -460,
+   "y": -40,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "844e63024bca9cda",
+   "type": "file",
+   "file": "Personagens/Dandelion.md",
+   "x": -460,
+   "y": 40,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "cd996e8c8607c197",
+   "type": "file",
+   "file": "_midia/img_010_glossario.jpg",
+   "x": -420,
+   "y": -306,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "2770033b46120ef3",
+   "type": "file",
+   "file": "_midia/img_011_glossario.jpg",
+   "x": -140,
+   "y": -306,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "d1f816d2132c8f7d",
+   "type": "file",
+   "file": "_midia/img_012_glossario.jpg",
+   "x": 140,
+   "y": -306,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "dc5cb3cb445275e5",
+   "type": "file",
+   "file": "_midia/vid_018_dialogo_30s.jpg",
+   "x": 420,
+   "y": -306,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "3490b2c3e0682477",
+   "type": "file",
+   "file": "Personagens/Willis.md",
+   "x": -130,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "2b34818f016d3924",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -150,
+   "y": 220,
+   "width": 300,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "808c32295f50f5a4",
+   "fromNode": "6a9695d168730330",
+   "fromSide": "right",
+   "toNode": "24791761f3e2bd18",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relacionado a"
+  },
+  {
+   "id": "4e8bb87edb932d34",
+   "fromNode": "844e63024bca9cda",
+   "fromSide": "right",
+   "toNode": "24791761f3e2bd18",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relacionado a"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "arquivo": "img_091_mapa.png",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Monstro de Pomar Branco",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'monstro de pomar branco'"
+    },
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR: 'pomar branco'"
+    },
+    {
+      "nome": "Miloovay",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

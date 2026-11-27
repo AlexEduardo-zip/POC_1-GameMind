@@ -1,0 +1,33 @@
+{
+  "arquivo": "img_088_diario.png",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR: 'pomar branco'"
+    },
+    {
+      "nome": "Arbusteira",
+      "tipo": "local",
+      "evidencia": "OCR: 'arbusteira'"
+    },
+    {
+      "nome": "Nilfgaard",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'nilfgaard'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

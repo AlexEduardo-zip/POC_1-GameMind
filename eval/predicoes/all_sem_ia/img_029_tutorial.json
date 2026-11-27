@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_029_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Cerco",
+      "tipo": "local",
+      "evidencia": "OCR: 'cerco kaedweni'"
+    },
+    {
+      "nome": "Kaedweni",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaedweni'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

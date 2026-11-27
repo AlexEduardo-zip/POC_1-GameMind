@@ -1,0 +1,23 @@
+{
+  "arquivo": "img_026_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Império Nilfgaardiano",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'imperio nilfgaardiano'"
+    },
+    {
+      "nome": "Reinos do Norte",
+      "tipo": "local",
+      "evidencia": "OCR: 'reinos do norte'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

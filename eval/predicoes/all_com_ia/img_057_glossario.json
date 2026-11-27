@@ -1,0 +1,66 @@
+{
+  "arquivo": "img_057_glossario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Yennefer de Vengerberg",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer de vengerberg'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt de rivia'"
+    },
+    {
+      "nome": "Dandelion",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'dandelion'"
+    },
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'yennefer'"
+    },
+    {
+      "nome": "Ciri",
+      "tipo": "local",
+      "evidencia": "OCR: 'cirilla'"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'vesemir'"
+    },
+    {
+      "nome": "Lambert",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'lambert'"
+    },
+    {
+      "nome": "Caçada",
+      "tipo": "faccao",
+      "evidencia": "OCR: 'cacada'"
+    },
+    {
+      "nome": "Eskel",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'eskel'"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Geralt",
+      "predicado": "relacionado_a",
+      "objeto": "Yennefer de Vengerberg",
+      "evidencia": "LLM"
+    },
+    {
+      "sujeito": "Yennefer de Vengerberg",
+      "predicado": "relacionado_a",
+      "objeto": "Geralt",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

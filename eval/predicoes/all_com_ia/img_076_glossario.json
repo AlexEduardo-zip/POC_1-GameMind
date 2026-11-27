@@ -1,0 +1,38 @@
+{
+  "arquivo": "img_076_glossario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Afogadores",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'afogadores'"
+    },
+    {
+      "nome": "Necrófagos",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'necrofagos'"
+    },
+    {
+      "nome": "Grifos",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'grifos'"
+    },
+    {
+      "nome": "Vodniks",
+      "tipo": "criatura",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Barrosos",
+      "tipo": "criatura",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Afogadores mortais",
+      "tipo": "criatura",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_004_dialogo.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Kaer Morhen",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaer morhen'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

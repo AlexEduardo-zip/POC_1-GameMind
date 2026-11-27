@@ -1,0 +1,18 @@
+{
+  "arquivo": "img_040_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Reinos do Norte",
+      "tipo": "local",
+      "evidencia": "OCR: 'reinos do norte'"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

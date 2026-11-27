@@ -1,0 +1,175 @@
+{
+ "nodes": [
+  {
+   "id": "7459a114cc64da84",
+   "type": "file",
+   "file": "Locais/Ciri.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "5"
+  },
+  {
+   "id": "48edeb53afd8253c",
+   "type": "file",
+   "file": "Locais/Kaer Morhen.md",
+   "x": 460,
+   "y": 0,
+   "width": 260,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "95c0d236419d4c3f",
+   "type": "file",
+   "file": "_midia/vid_002_cutscene_24s.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "44f5caef05ae11f1",
+   "type": "file",
+   "file": "_midia/vid_003_exploracao_30s.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "d5eb988d5335ab9d",
+   "type": "file",
+   "file": "_midia/vid_004_exploracao_30s.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "0f5d7ece74871a98",
+   "type": "file",
+   "file": "_midia/vid_005_dialogo_30s.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "10385c37b65d0c64",
+   "type": "file",
+   "file": "Personagens/Vesemir.md",
+   "x": -550,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "f4eacfb122aa4966",
+   "type": "file",
+   "file": "Personagens/Dandelion.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "e3d0c58e2dc087bd",
+   "type": "file",
+   "file": "Personagens/Yennefer.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "c5b15c279707e455",
+   "type": "file",
+   "file": "Personagens/Lena.md",
+   "x": 290,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "9a8e763b4c985c1d",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -550,
+   "y": 320,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "7ba122c5166867cd",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -570,
+   "y": 220,
+   "width": 1140,
+   "height": 180
+  }
+ ],
+ "edges": [
+  {
+   "id": "a3249cec1c6b5ee7",
+   "fromNode": "e3d0c58e2dc087bd",
+   "fromSide": "right",
+   "toNode": "48edeb53afd8253c",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "fica em"
+  },
+  {
+   "id": "66fbcb31c29abdbd",
+   "fromNode": "7459a114cc64da84",
+   "fromSide": "right",
+   "toNode": "48edeb53afd8253c",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "parte de"
+  },
+  {
+   "id": "793d4cc0a18df34e",
+   "fromNode": "9a8e763b4c985c1d",
+   "fromSide": "right",
+   "toNode": "e3d0c58e2dc087bd",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relacionado a"
+  },
+  {
+   "id": "059d8cd18e7fe105",
+   "fromNode": "9a8e763b4c985c1d",
+   "fromSide": "top",
+   "toNode": "10385c37b65d0c64",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "relacionado a"
+  },
+  {
+   "id": "f14280887528b4e4",
+   "fromNode": "9a8e763b4c985c1d",
+   "fromSide": "right",
+   "toNode": "48edeb53afd8253c",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "fica em"
+  },
+  {
+   "id": "03259128cbc44fc2",
+   "fromNode": "10385c37b65d0c64",
+   "fromSide": "right",
+   "toNode": "48edeb53afd8253c",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "fica em"
+  }
+ ]
+}

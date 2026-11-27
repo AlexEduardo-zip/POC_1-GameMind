@@ -1,0 +1,18 @@
+{
+  "arquivo": "vid_036_exploracao.mp4",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR em 7 quadro(s)"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR em 5 quadro(s)"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

@@ -1,0 +1,28 @@
+{
+  "arquivo": "img_077_glossario.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Afogadores",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'afogadores'"
+    },
+    {
+      "nome": "Necrófagos",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'necrofagos'"
+    },
+    {
+      "nome": "Grifos",
+      "tipo": "criatura",
+      "evidencia": "OCR: 'grifos'"
+    },
+    {
+      "nome": "Carniçais",
+      "tipo": "criatura",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

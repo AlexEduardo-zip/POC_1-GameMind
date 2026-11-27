@@ -1,0 +1,28 @@
+{
+  "arquivo": "img_055_item.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Espada de Prata",
+      "tipo": "item",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Ares",
+      "tipo": "personagem",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Vitalidade",
+      "tipo": "item",
+      "evidencia": "LLM"
+    },
+    {
+      "nome": "Toxicidade",
+      "tipo": "item",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

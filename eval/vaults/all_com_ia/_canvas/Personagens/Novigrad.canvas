@@ -1,0 +1,42 @@
+{
+ "nodes": [
+  {
+   "id": "994060cd43adb735",
+   "type": "file",
+   "file": "Personagens/Novigrad.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "6749e07bb90aa7a9",
+   "type": "file",
+   "file": "_midia/vid_016_dialogo_30s.jpg",
+   "x": -280,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "2aec69ceb8980670",
+   "type": "file",
+   "file": "_midia/vid_017_dialogo_30s.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "8b32b578cd583a47",
+   "type": "file",
+   "file": "_midia/img_067_item.jpg",
+   "x": 280,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  }
+ ],
+ "edges": []
+}

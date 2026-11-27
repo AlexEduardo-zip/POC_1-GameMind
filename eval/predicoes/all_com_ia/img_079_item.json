@@ -1,0 +1,13 @@
+{
+  "arquivo": "img_079_item.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Cáscara",
+      "tipo": "item",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

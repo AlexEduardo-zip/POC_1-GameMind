@@ -1,0 +1,48 @@
+{
+  "arquivo": "vid_034_diario.mp4",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Monstro de Pomar Branco",
+      "tipo": "criatura",
+      "evidencia": "OCR em 16 quadro(s)"
+    },
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR em 9 quadro(s)"
+    },
+    {
+      "nome": "Nilfgaard",
+      "tipo": "faccao",
+      "evidencia": "OCR em 5 quadro(s)"
+    },
+    {
+      "nome": "Yennefer",
+      "tipo": "personagem",
+      "evidencia": "OCR em 5 quadro(s)"
+    },
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR em 5 quadro(s)"
+    },
+    {
+      "nome": "Grifo",
+      "tipo": "criatura",
+      "evidencia": "OCR em 5 quadro(s)"
+    },
+    {
+      "nome": "Arbusteira",
+      "tipo": "local",
+      "evidencia": "OCR em 1 quadro(s)"
+    },
+    {
+      "nome": "Vesemir",
+      "tipo": "personagem",
+      "evidencia": "OCR em 1 quadro(s)"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

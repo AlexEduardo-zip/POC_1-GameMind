@@ -1,0 +1,23 @@
+{
+  "arquivo": "img_028_tutorial.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Sabrina Glevissig",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'sabrina glevissig'"
+    },
+    {
+      "nome": "Kaedweni",
+      "tipo": "local",
+      "evidencia": "OCR: 'kaedweni'"
+    },
+    {
+      "nome": "Cerco",
+      "tipo": "local",
+      "evidencia": "OCR: 'cerco'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

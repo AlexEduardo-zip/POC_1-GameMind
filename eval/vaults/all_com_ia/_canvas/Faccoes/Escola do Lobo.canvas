@@ -1,0 +1,33 @@
+{
+ "nodes": [
+  {
+   "id": "4dd2abb55025b3c8",
+   "type": "file",
+   "file": "Faccoes/Escola do Lobo.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "2"
+  },
+  {
+   "id": "dcb7d9dcd52e4a7d",
+   "type": "file",
+   "file": "_midia/img_058_glossario.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "ebb3683bf62f02e4",
+   "type": "file",
+   "file": "_midia/img_059_glossario.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  }
+ ],
+ "edges": []
+}

@@ -1,0 +1,80 @@
+{
+ "nodes": [
+  {
+   "id": "65717558ef7c47c3",
+   "type": "file",
+   "file": "Criaturas/Grifos.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "2b39b92f99fc28dc",
+   "type": "file",
+   "file": "_midia/img_022_glossario.jpg",
+   "x": -420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "00d2f973539efea6",
+   "type": "file",
+   "file": "_midia/vid_010_exploracao_30s.jpg",
+   "x": -140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "b40a2606636b7577",
+   "type": "file",
+   "file": "_midia/img_076_glossario.jpg",
+   "x": 140,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "9d358155607e1fc1",
+   "type": "file",
+   "file": "_midia/img_077_glossario.jpg",
+   "x": 420,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "fee5de0cfa3b5134",
+   "type": "file",
+   "file": "Criaturas/Necrófagos.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "bb0fa43623f280ef",
+   "type": "file",
+   "file": "Criaturas/Afogadores.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "#8d6e63"
+  },
+  {
+   "id": "3aa1f28e824504db",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": []
+}

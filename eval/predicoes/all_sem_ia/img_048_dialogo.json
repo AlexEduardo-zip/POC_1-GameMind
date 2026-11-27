@@ -1,0 +1,13 @@
+{
+  "arquivo": "img_048_dialogo.jpg",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Geralt",
+      "tipo": "personagem",
+      "evidencia": "OCR: 'geralt de rivia'"
+    }
+  ],
+  "relacoes": [],
+  "observacoes": ""
+}

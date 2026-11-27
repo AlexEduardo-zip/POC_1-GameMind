@@ -1,0 +1,40 @@
+{
+  "arquivo": "vid_029_mapa.mp4",
+  "tipo_tela": "outro",
+  "entidades": [
+    {
+      "nome": "Monstro de Pomar Branco",
+      "tipo": "criatura",
+      "evidencia": "OCR em 18 quadro(s)"
+    },
+    {
+      "nome": "Pomar Branco",
+      "tipo": "local",
+      "evidencia": "OCR em 15 quadro(s)"
+    },
+    {
+      "nome": "Ponte da Canção do Dêsalento",
+      "tipo": "local",
+      "evidencia": "OCR em 2 quadro(s)"
+    },
+    {
+      "nome": "Vila Saqueada",
+      "tipo": "local",
+      "evidencia": "OCR em 1 quadro(s)"
+    },
+    {
+      "nome": "Guarnição Nilfgaardiana",
+      "tipo": "faccao",
+      "evidencia": "LLM"
+    }
+  ],
+  "relacoes": [
+    {
+      "sujeito": "Monstro de Pomar Branco",
+      "predicado": "localizado_em",
+      "objeto": "Pomar Branco",
+      "evidencia": "LLM"
+    }
+  ],
+  "observacoes": ""
+}

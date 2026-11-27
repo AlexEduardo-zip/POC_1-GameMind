@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  {
+   "id": "389ea30a887ececf",
+   "type": "file",
+   "file": "Personagens/Willis.md",
+   "x": -20,
+   "y": -10,
+   "width": 300,
+   "height": 80,
+   "color": "4"
+  },
+  {
+   "id": "4c5400976e861f32",
+   "type": "file",
+   "file": "_midia/vid_024_dialogo_30s.jpg",
+   "x": 0,
+   "y": -286,
+   "width": 260,
+   "height": 146
+  },
+  {
+   "id": "69f143d65ff1ea66",
+   "type": "file",
+   "file": "Personagens/Geralt.md",
+   "x": -270,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "6bc2e202c4512289",
+   "type": "file",
+   "file": "Personagens/Yennefer de Vengerberg.md",
+   "x": 10,
+   "y": 240,
+   "width": 260,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "58018da0e3c4f2d0",
+   "type": "group",
+   "label": "Vistos nas mesmas telas (sem relação afirmada)",
+   "x": -290,
+   "y": 220,
+   "width": 580,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "42f551fa1c401209",
+   "fromNode": "69f143d65ff1ea66",
+   "fromSide": "right",
+   "toNode": "6bc2e202c4512289",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relacionado a"
+  }
+ ]
+}
