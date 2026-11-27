@@ -6,7 +6,7 @@ Repositório: https://github.com/AlexEduardo-zip/POC_1-GameMind
 
 O GameMind lê o que o jogador já viu na tela (screenshots e clipes), aprende os nomes do jogo e, com IA local, extrai entidades e relações, que organiza num grafo exportado como vault do Obsidian. Não tem configuração prévia nem nada específico de jogo; o estudo de viabilidade foi feito com The Witcher 3 (pt-BR).
 
-**Estado (2026-11-23):** versão 0.1.0-beta para Windows e Linux. No teste geral (133 mídias), acha 31 de cada 100 entidades só com OCR e 63 com a IA local. Missões aparecem pelos avisos do jogo, mas com o tipo instável; decisões e eventos saíram da ontologia (decisão 006). Resultados: `docs/visao-geral.md`; pendências: `docs/proximos-passos.md`.
+**Estado (2026-11-27):** versão 0.1.0-beta para Windows e Linux. Na execução de 2026-11-22 com a IA local (120 mídias, medida nas 56 que têm gabarito), acha 72 de cada 100 entidades, com 65 de acerto; ligações ainda são poucas. Missões aparecem pelos avisos do jogo, mas com o tipo errado; decisões e eventos saíram da ontologia (decisão 006). Resultados: `docs/visao-geral.md`; pendências: `docs/proximos-passos.md`.
 
 ## Documentação
 | Documento | Para quê |
@@ -28,9 +28,9 @@ O GameMind lê o que o jogador já viu na tela (screenshots e clipes), aprende o
 | `src/extracao/` | OCR e recortes, busca de nomes, conectores de IA (Ollama e Claude Code) e vídeo |
 | `src/schema.py`, `src/ontologia.json`, `src/grafo.py`, `src/exportar_vault.py` | Esquema e ontologia; grafo e exportador para o Obsidian |
 | `tests/` | Testes offline (`python -m unittest discover -s tests`) |
-| `scripts/` | `avaliar_aplicativo.py` (F1 contra o gabarito), `avaliar_duplicados.py` (nomes duplicados no grafo), `testar_conector.py`, `validar_gabarito.py`, `check_env.py` |
+| `scripts/` | `avaliar_aplicativo.py` (F1 contra o gabarito), `avaliar_jogo.py` (F1 de um jogo já processado), `avaliar_duplicados.py` (nomes duplicados no grafo), `testar_conector.py`, `validar_gabarito.py`, `check_env.py` |
 | `eval/avaliar.py` | Precisão, revocação e F1 (total e por tipo) contra o gabarito |
-| `data/raw/` | Material coletado (não versionado): `screenshots/`, `videos/`, `all/`, `escopo_reduzido/`, `metadados.csv` |
+| `data/raw/` | Material coletado (só `escopo_reduzido/` é versionado): `screenshots/`, `videos/`, `all/`, `escopo_reduzido/`, `metadados.csv` |
 | `data/gabarito/` | Gabarito do jogo-piloto (+ `exemplo/`): só para medir, o app não o usa |
 | `empacotamento/` | PyInstaller, ícone e notas da versão |
 
@@ -66,6 +66,7 @@ Cada jogo fica em `jogos/<jogo>/`, ao lado do programa: banco SQLite, nomes apre
 ```bash
 python scripts/validar_gabarito.py data/gabarito
 python scripts/avaliar_aplicativo.py --conjunto reduzido      # 15 capturas; --conjunto all = as 133 mídias
+python scripts/avaliar_jogo.py --jogo "Meu jogo"               # mede um jogo já processado, sem reprocessar
 python eval/avaliar.py --gab data/gabarito/exemplo --pred eval/exemplo_pred   # teste do avaliador com os exemplos
 cd src && python grafo.py --gab ../data/gabarito/exemplo --saida ../grafo.json && cd ..     # grafo e vault só com os exemplos
 python src/exportar_vault.py --grafo grafo.json --saida vault_output

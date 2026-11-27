@@ -5,6 +5,7 @@ pedida, e compara o grafo final com data/gabarito_duplicados/grafo_esperado.json
   nos_distintos  os nomes listados têm de ficar em nós diferentes
   relacoes       a relação tem de existir entre os nós que contêm sujeito e objeto
 Uso: python scripts/avaliar_duplicados.py [--ia ollama:qwen2.5:7b] [--manter]
+Saída: relatório na tela e uma pasta nova em eval/rodadas/<data_hora>_duplicados_reduzido/ (scripts/rodadas.py) com resultado.json e o vault.
 Se a pasta data/raw/escopo_reduzido não existir, ela é montada a partir de data/raw/all com a lista do gabarito.
 Sai com código 1 se alguma verificação falhar."""
 import argparse
@@ -15,6 +16,8 @@ import sys
 import tempfile
 import unicodedata
 from pathlib import Path
+
+import rodadas
 
 RAIZ = Path(__file__).resolve().parent.parent
 GABARITO = RAIZ / "data" / "gabarito_duplicados" / "grafo_esperado.json"
@@ -63,6 +66,7 @@ def main() -> int:
     ap.add_argument("--ia", default="ollama:qwen2.5:7b", help="provedor[:modelo]; 'nenhuma' roda só o OCR")
     ap.add_argument("--manter", action="store_true", help="não apaga o diretório de dados temporário (para abrir o vault)")
     a = ap.parse_args()
+    rodada, cabecalho = rodadas.nova("duplicados", "reduzido")
     esperado = json.loads(GABARITO.read_text(encoding="utf-8"))
     if not PASTA.is_dir():
         PASTA.mkdir(parents=True)
@@ -83,13 +87,22 @@ def main() -> int:
         print(f"{rel.lidas} capturas lidas, {rel.chamadas_llm} chamadas à IA, {rel.nos} nós, {rel.arestas} relações"
               + (f"; erro da IA: {rel.erro_llm}" if rel.erro_llm else ""))
         grafo = json.loads(jogo.caminho_grafo.read_text(encoding="utf-8"))
+        if jogo.pasta_vault.is_dir():
+            shutil.copytree(jogo.pasta_vault, rodada / "vault")
     finally:
         jogo.fechar()
     resultado = conferir(grafo, esperado)
     for ok, txt in resultado:
         print({True: "OK  ", False: "FALHA", None: "?   "}[ok], txt)
+    acertos = sum(1 for ok, _ in resultado if ok)
     falhas = sum(1 for ok, _ in resultado if ok is False)
-    print(f"\n{sum(1 for ok, _ in resultado if ok)} ok, {falhas} falha(s), {sum(1 for ok, _ in resultado if ok is None)} inconclusiva(s)")
+    inconclusivas = sum(1 for ok, _ in resultado if ok is None)
+    print(f"\n{acertos} ok, {falhas} falha(s), {inconclusivas} inconclusiva(s)")
+    saida = rodadas.gravar(rodada, {
+        **cabecalho, "ia": a.ia, "capturas_lidas": rel.lidas, "chamadas_ia": rel.chamadas_llm, "nos": rel.nos, "relacoes": rel.arestas,
+        "erro_ia": rel.erro_llm or None, "ok": acertos, "falhas": falhas, "inconclusivas": inconclusivas,
+        "verificacoes": [{"resultado": {True: "ok", False: "falha", None: "inconclusiva"}[ok], "descricao": txt} for ok, txt in resultado]})
+    print("resultado em", saida)
     if a.manter:
         print("dados em", dados)
     else:

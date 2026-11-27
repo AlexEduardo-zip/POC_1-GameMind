@@ -31,27 +31,27 @@ O GameMind lê as capturas de tela e os clipes que o próprio jogador grava e mo
 A IA nunca recebe imagens, só o texto lido. Configuração do Claude: `docs/ia-publica.md`.
 
 ## 5. Quanto acerta hoje
-Teste geral de 2026-10-10: 133 mídias (97 screenshots e 36 clipes) de The Witcher 3, comparadas com a resposta conferida à mão (`docs/gabarito.md`), com a ontologia 1.2 (sem decisões). De cada 100 entidades das telas:
+Execução de 2026-11-22 pela janela: The Witcher 3, IA local (Qwen2.5 7B), 120 mídias (83 screenshots e 37 clipes). Medida em 2026-11-27 nas 56 mídias que têm a resposta conferida à mão (`docs/gabarito.md`), com a ontologia 1.2. De cada 100:
 
-| | Só OCR | OCR + IA local |
-|---|---|---|
-| Entidades achadas | 31 | 63 |
-| Acerto entre as apontadas | 63 | 60 |
-| Ligações achadas | 0 | 13 |
-| Entidades no caderno | 31 | 120 |
+| | OCR + IA local |
+|---|---|
+| Entidades do gabarito achadas | 72 |
+| Acerto entre as entidades apontadas | 65 |
+| Ligações do gabarito achadas | 7 |
+| Acerto entre as ligações apontadas | 17 |
 
-- A IA dobra o que se acha, sobretudo personagens e criaturas, mas também aponta mais coisas erradas.
-- **Missões:** nenhuma das 29 do gabarito foi achada nesse teste. **Decisões e eventos** saíram do projeto: não há como reconhecê-los pelo texto (decisão 006).
-- Quebra por tipo e reservas: `docs/arquitetura.md`, seção 10.
-
-**Leitura de 2026-11-22 (capturas novas, sem gabarito):** 120 mídias (83 screenshots e 37 clipes). O app aprendeu sozinho onde fica a legenda nesse jogo (5 capturas, 55 s) e montou um caderno com 107 entidades e 17 ligações. O Ollama caiu uma vez no meio; a rodada seguinte continuou de onde parou. 5 das 120 respostas da IA se perderam porque eram longas demais (sobretudo de clipes). A IA reconheceu as missões pelos avisos do próprio jogo ("MISSÃO ATUALIZADA!", "Contrato: …"): das 5 missões visíveis, 4 entraram no caderno, mas só 1 como missão; as outras ficaram como personagem, criatura ou item. Esse é o próximo ajuste (`docs/proximos-passos.md`).
+- Personagens quase todos achados (97 de 104), criaturas bem (13 de 16), lugares e facções em dois terços, itens pela metade.
+- **Missões:** 1 de 25. A IA reconhece as missões pelos avisos do próprio jogo ("MISSÃO ATUALIZADA!", "Contrato: …"), mas o tipo sai errado (personagem, criatura ou item); é o próximo ajuste (`docs/proximos-passos.md`). **Decisões e eventos** saíram do projeto (decisão 006).
+- **Ligações:** ainda poucas e muitas erradas.
+- Na execução, o app aprendeu sozinho onde fica a legenda (5 capturas, 55 s) e montou um caderno com 107 entidades e 17 ligações. 5 das 120 respostas da IA se perderam por serem longas demais.
+- Ainda sem medida atual só com OCR. Quebra por tipo e reservas: `docs/arquitetura.md`, seção 10.
 
 ## 6. Custo e recursos
-- **Tempo** (133 mídias, Ryzen 5 5500 + RX 7600): só OCR, 19 min, quase tudo em clipes (cada clipe leva ~metade da duração); com a IA local, mais 16 min (~7 s por mídia). As rodadas seguintes só leem o que é novo, e tudo roda depois da sessão de jogo.
+- **Tempo** (execução de 2026-11-22, Ryzen 5 5500 + RX 7600): OCR ~2,7 s por screenshot e ~32 s por clipe; IA local ~6,5 s por screenshot e ~10 s por clipe. As rodadas seguintes só leem o que é novo, e tudo roda depois da sessão de jogo.
 - **Processador:** o OCR usa só a CPU (4 processos).
 - **Placa de vídeo:** a IA média ocupa ~4,5 GB, a pequena ~2 GB. Numa placa de 8 GB sobra pouco para jogar junto, por isso o processamento é depois. Na máquina de teste (Ryzen 5 5500, 16 GB, RX 7600 8 GB, Windows 11), o Ollama usa a GPU via ROCm sem ajuste.
 - **Disco:** as capturas não são copiadas; cada miniatura do caderno tem dezenas de KB.
-- **Custo:** nenhum modo cobra por uso. Cada mídia leva à IA ~1.700 tokens de entrada e ~210 de saída (média do teste geral), o que no Claude conta na cota do plano.
+- **Custo:** nenhum modo cobra por uso. Cada mídia leva à IA ~1.760 tokens de entrada e ~230 de saída (média da execução de 2026-11-22), o que no Claude conta na cota do plano.
 - **Instalar à parte:** Tesseract (com o idioma do jogo), FFmpeg (para clipes) e, para a IA local, o Ollama.
 
 ## 7. Limites

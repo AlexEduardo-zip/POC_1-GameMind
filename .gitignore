@@ -17,8 +17,8 @@ jogos/*
 !jogos/The Witcher 3 Wild Hunt — Remastered/
 jogos/The Witcher 3 Wild Hunt — Remastered/*
 !jogos/The Witcher 3 Wild Hunt — Remastered/vault/
+# medidas: uma pasta por rodada (scripts/rodadas.py); eval/predicoes/ é só para exportação manual
+eval/rodadas/
 eval/predicoes/
-eval/resultado_*.json
-eval/vaults/
 build/
 dist/

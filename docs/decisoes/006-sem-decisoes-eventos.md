@@ -26,4 +26,4 @@ Além disso, "Caçada Selvagem" (uma facção) entrou como missão. Rodando só 
 - **O gabarito não muda**: as 7 decisões antigas (e as relações delas) ficam nos arquivos e são ignoradas pelo validador e pelo avaliador, dos dois lados.
 
 ## Efeito nas medidas
-No teste geral de 2026-10-10, recalculado com a 1.2 sobre as mesmas predições, o gabarito passa a ter 236 entidades e 46 relações; os números quase não mudam (`docs/arquitetura.md`, seção 10).
+Com a 1.2, 4 anotações do gabarito (decisões e relações ligadas a elas) saem da conta nas 56 mídias medidas da execução de 2026-11-22; resultado em `docs/arquitetura.md`, seção 10.

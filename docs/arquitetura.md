@@ -153,46 +153,28 @@ vault/
 
 ## 10. Verificação
 - `python -m unittest discover -s tests` roda testes offline do núcleo e do conector de IA: repositório, dicionário aprendido, regiões, consolidação, LLM com lastro, vault que preserva notas do usuário, erro de leitura, IA sem chave, abertura no Obsidian e observador. A janela não tem testes automáticos.
-- `python scripts/avaliar_aplicativo.py` mede o aplicativo contra o gabarito (`data/gabarito`), em dados isolados, só com OCR e com a IA pedida (`--ia`), no conjunto `all` (`data/raw/all`: todas as screenshots e vídeos) ou `reduzido` (`data/raw/escopo_reduzido`, 15 capturas, mais rápido). Grava o resumo em `eval/resultado_<conjunto>.json`, as anotações em `eval/predicoes/` e **o vault gerado de cada configuração em `eval/vaults/<conjunto>_<configuração>/`** (abra uma delas como vault no Obsidian para comparar só OCR com OCR + IA).
+- `python scripts/avaliar_aplicativo.py` mede o aplicativo contra o gabarito (`data/gabarito`), em dados isolados, só com OCR e com a IA pedida (`--ia`), no conjunto `all` (`data/raw/all`: todas as screenshots e vídeos) ou `reduzido` (`data/raw/escopo_reduzido`, 15 capturas, mais rápido).
+- `python scripts/avaliar_jogo.py --jogo "<jogo>"` mede um jogo já processado pelo aplicativo, sem reprocessar: liga o nome original de cada mídia ao arquivo do gabarito por `data/raw/metadados.csv` e avalia só as que têm gabarito.
 - `python scripts/avaliar_duplicados.py [--ia ...]` confere, em `data/raw/escopo_reduzido` (15 capturas), se as formas do mesmo nome viram um nó só (gabarito em `data/gabarito_duplicados/`).
+- Cada rodada desses scripts vai para uma pasta nova, `eval/rodadas/<data_hora>_<medida>_<conjunto>/`, com `resultado.json` (data, commit, mudanças não commitadas, versão da ontologia e os números) e, ao lado, as predições e os vaults gerados (abra um deles como vault no Obsidian). Uma medida vale para o código em que foi feita; depois de mudança grande, refaça.
 - O gabarito é de um jogo só e serve apenas para medir; o aplicativo não o usa.
 
-### Teste geral (2026-10-10): todas as screenshots e vídeos
-Conjunto `all`: 133 mídias (97 screenshots e 36 vídeos), qwen2.5:7b local, recortes genéricos, nomes aprendidos. Nenhuma mídia falhou. O gabarito cobre só parte das mídias (63); as demais são processadas, mas não entram na nota. Números recalculados em 2026-11-23 com a ontologia 1.2 sobre as mesmas predições (decisão 006): sem as decisões, o gabarito tem 236 entidades e 46 ligações. "Acha" é a fração das entidades do gabarito que o programa encontrou; "acerta", a fração das que ele aponta que estão no gabarito (as ligações usam a mesma conta).
+### Execução de 2026-11-22 medida contra o gabarito
+Jogo "The Witcher 3 Wild Hunt — Remastered", processado pela janela com `qwen2.5:7b` local: 120 mídias (83 screenshots e 37 clipes). São as capturas do conjunto de teste com o nome original (119 de 120 estão em `data/raw/metadados.csv`), não capturas novas. Medida em 2026-11-27 com `scripts/avaliar_jogo.py`, sem reprocessar, nas 56 mídias que têm gabarito (de 63), com a ontologia 1.2: 219 entidades e 40 ligações no gabarito. "Acha" é a fração do gabarito encontrada; "acerta", a fração do que o app aponta que está no gabarito.
 
-| | Só OCR | OCR + IA local |
-|---|---|---|
-| Tempo desta etapa | 18 min 53 s | + 15 min 55 s |
-| Entidades no grafo / ligações | 31 / 0 | 120 / 25 |
-| Nomes no dicionário aprendido | 31 | 44 (13 ensinados pela IA) |
-| Entidades do gabarito: acha / acerta (de 100) | 31 / 63 | 63 / 60 |
-| Entidades (F1) | 0,41 | 0,62 |
-| Ligações: acha / acerta (de 100) | 0 / 0 | 13 / 24 |
-| Ligações (F1) | 0,00 | 0,17 |
-| Tokens da IA (entrada / saída) | — | 222 mil / 28 mil |
+| | OCR + IA local |
+|---|---|
+| Entidades: acha / acerta (de 100) | 72 / 65 |
+| Entidades (F1) | 0,68 |
+| Ligações: acha / acerta (de 100) | 7 / 17 |
+| Ligações (F1) | 0,10 |
+| Grafo | 107 entidades e 17 ligações |
+| Tokens da IA (entrada / saída) | 211 mil / 27 mil (120 respostas) |
 
-Acertos por tipo de entidade (o gabarito tem entre parênteses):
+Acertos por tipo (o gabarito entre parênteses): personagem 97 (104), local 28 (43), criatura 13 (16), facção 11 (16), item 7 (15), missão 1 (25). Ligações acertadas: `relacionado_a` 2 de 7 e `localizado_em` 1 de 6; as demais, nenhuma. Sem medida atual só com OCR.
 
-| Tipo | Só OCR | OCR + IA |
-|---|---|---|
-| personagem (107) | 35 | 84 |
-| local (49) | 26 | 32 |
-| facção (17) | 12 | 13 |
-| criatura (19) | 0 | 15 |
-| item (15) | 0 | 5 |
-| missão (29) | 0 | 0 |
-
-Ligações que a IA acertou: `relacionado_a` 3 de 7, `localizado_em` 2 de 6 e `parte_de` 1 de 4; `ocorre_em` (0 de 12), `participa_de` (0 de 11), `obtido_em`, `concede` e `membro_de` não foram achadas.
-
-Leitura:
-- **Só OCR** acha uma parte pequena das entidades (os nomes que o dicionário aprende de legendas e repetições), mas o que aponta costuma estar certo; não produz criaturas, itens, missões nem ligações.
-- **A IA dobra o que se acha** (de 31 para 63 de cada 100), sobretudo personagens e criaturas, e traz as primeiras ligações, mas aponta mais coisas erradas: muitas entidades a mais no grafo (120 contra 31), parte delas fora do gabarito. Itens e ligações ainda acertam pouco.
-- **Missões:** nenhuma das 29 do gabarito foi achada nesta rodada (a IA propôs 3).
-- A IA gastou em média cerca de 1.700 tokens de entrada e 210 de saída por mídia.
-- Reservas: o gabarito é pequeno e de um jogo, a IA varia entre execuções, e o aprendizado de nomes foi ajustado no mesmo material.
-
-### Leitura de 2026-11-22: capturas novas, sem gabarito
-Jogo "The Witcher 3 Wild Hunt — Remastered", criado pela janela: 120 mídias novas (83 screenshots e 37 clipes), fora do gabarito, então sem precisão e revocação; a análise é feita à mão sobre o grafo, o banco do jogo e o log do Ollama (o app não grava o registro em disco). Duas rodadas: a primeira parou quando o servidor do Ollama caiu ("conexão recusada"; grafo parcial de 41 nós e 0 relações); a segunda, com `ollama serve` aberto à mão, continuou de onde parou (23:27 a 00:07) sem nenhum erro nas 146 chamadas.
+### Execução de 2026-11-22: como a rodada correu
+Jogo "The Witcher 3 Wild Hunt — Remastered", criado pela janela: a análise abaixo é feita à mão sobre o grafo, o banco do jogo e o log do Ollama (o app não grava o registro em disco). Duas rodadas: a primeira parou quando o servidor do Ollama caiu ("conexão recusada"; grafo parcial de 41 nós e 0 relações); a segunda, com `ollama serve` aberto à mão, continuou de onde parou (23:27 a 00:07) sem nenhum erro nas 146 chamadas.
 
 | Etapa | Resultado |
 |---|---|

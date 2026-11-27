@@ -36,4 +36,8 @@ Registro cronológico resumido. Conclusões do estudo: `docs/estudo-viabilidade.
 - Análise das missões: 5 das 8 propostas da IA eram missões reais, 4 chegaram ao grafo, mas só 1 com o tipo certo.
 - Ontologia 1.2: saem decisão, evento e `gera`; missão fica (decisão 006). O gabarito não mudou; o avaliador ignora o que saiu.
 
+## 2026-11-27 · Medidas organizadas e execução de 2026-11-22 medida
+- Saídas de testes antigos apagadas; cada rodada de medida agora fica em `eval/rodadas/`, com commit e versão da ontologia (`scripts/rodadas.py`).
+- A leitura de 2026-11-22 não era de capturas novas: 119 das 120 mídias são do conjunto de teste, com o nome original. Medida sem reprocessar (`scripts/avaliar_jogo.py`) nas 56 que têm gabarito: entidades F1 0,68 (acha 72, acerta 65 de 100), ligações F1 0,10, missões 1 de 25.
+
 Pendências: `docs/proximos-passos.md`.

@@ -26,10 +26,16 @@ Aplicativo desktop (PySide6) que lê capturas e clipes de um jogo (OCR + IA opci
 3. `scripts/avaliar_aplicativo.py --conjunto reduzido` (as mesmas 15 capturas, F1 contra o gabarito) só quando o usuário pedir uma medida; `--conjunto all` nunca sem pedido.
 - A IA de texto varia até ~0,04 de F1 entre rodadas iguais: compare antes/depois na mesma sessão e não conclua por uma diferença menor que isso.
 
+## Medidas — onde ficam e quando ainda valem
+- **Onde:** os scripts de avaliação gravam cada rodada numa pasta nova, `eval/rodadas/<AAAA-MM-DD_HHMMSS>_<medida>_<conjunto>/` (`scripts/rodadas.py`), com `resultado.json` e, ao lado, predições e vaults. Não sobrescreva, mova nem edite rodadas; pasta sem `resultado.json` é rodada interrompida. Fora dali não deve sobrar saída de teste: `eval/predicoes/` é só para exportação manual, e experimentos próprios gravam no scratchpad.
+- **Medida velha não vale.** Uma medida vale só para o código em que foi feita. Antes de citar, comparar ou usar uma rodada (ou um número da documentação), confira no `resultado.json` a data, o `commit`, `mudancas_nao_commitadas` e a `ontologia`. Se depois dela houve mudança grande — ontologia, gabarito ou avaliador, pipeline ou consolidação, OCR ou regiões, dicionário, prompt ou modelo da IA, exportação do vault —, não tire conclusão dela: diga que está desatualizada e precisa ser refeita.
+- **Depois de mudança grande, refaça:** `avaliar_duplicados` sempre; proponha ao usuário `avaliar_aplicativo --conjunto reduzido` e, antes de atualizar números da documentação, `--conjunto all`. Número na documentação sempre com a data da rodada de onde veio. Se o usuário processou um jogo pela janela, `scripts/avaliar_jogo.py --jogo "<jogo>"` mede essa execução sem reprocessar; ela vale para o código da data da execução (`execucao_do_jogo`), não para mudanças posteriores.
+- **Limpeza:** quando uma rodada nova substitui outra da mesma medida e conjunto, a antiga pode ser apagada (com o usuário sabendo). Vaults e saídas de testes antigos não sobem para o git.
+
 ## Como trabalhar aqui
 - Edite código com a ferramenta Edit. Scripts Python em heredoc para substituir trechos quebram com `\n` e aspas (aconteceu várias vezes); use-os só para trocas simples, sem escapes.
 - Comandos longos (avaliações, `ollama pull`) em segundo plano; não reler arquivos que acabou de editar.
-- Não commitar sem pedido. `data/raw/` (menos `escopo_reduzido/`, as 15 capturas do teste) e as saídas de `eval/` (predições, resultados, vaults) são ignorados pelo git. De `jogos/` só vai o vault do Witcher 3 Remastered, como referência.
+- Não commitar sem pedido. `data/raw/` (menos `escopo_reduzido/`, as 15 capturas do teste) e `eval/rodadas/` são ignorados pelo git. De `jogos/` só vai o vault do Witcher 3 Remastered, como referência.
 
 ## Documentação — curta
 - Cada assunto tem um lugar só: `docs/visao-geral.md` (linguagem simples e resultados), `docs/arquitetura.md` (técnico), `docs/proximos-passos.md` (pendências), `docs/diario.md` (histórico). Aponte para o documento em vez de repetir.
