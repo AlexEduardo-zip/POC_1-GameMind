@@ -31,3 +31,4 @@ O executável é procurado no PATH e depois na extensão do VS Code; se não for
 | `Claude Code não encontrado` | Instale, ou defina `CLAUDE_CODE_PATH` no `.env`. |
 | `Not logged in` | Clique em **Entrar com a conta Claude** (ou rode `claude` num terminal) e faça o login. |
 | `sem resposta em 300 s` | Cota esgotada ou rede lenta; tente mais tarde. |
+| `[WinError 10061] ... recusou ativamente` (Ollama) | O servidor do Ollama não está aberto. Rode `ollama serve` num terminal e deixe aberto; depois **Iniciar leitura** continua de onde parou. |

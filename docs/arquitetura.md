@@ -1,11 +1,11 @@
 # Arquitetura do aplicativo GameMind
 
-Estado em 2026-10-10: núcleo, linha de comando e janela, **sem nenhuma configuração prévia ou específica de jogo**. Decisões: tecnologia em `docs/decisoes/003-aplicativo-desktop.md`, dicionário aprendido em `004`, nada específico de jogo em `005`.
+Estado em 2026-11-19 (versão 0.1.0-beta): núcleo, linha de comando e janela, **sem nenhuma configuração prévia ou específica de jogo**. Decisões: tecnologia em `docs/decisoes/003-aplicativo-desktop.md`, dicionário aprendido em `004`, nada específico de jogo em `005`.
 
 ## 1. O que o aplicativo faz
 O jogador cria o jogo e indica a pasta onde as capturas e os vídeos dele são gravados. O GameMind lê o texto de cada screenshot ou clipe novo (OCR), aprende os nomes do jogo (personagens, locais, facções) e, com IA local, acrescenta criaturas, itens e relações; mantém um grafo do jogo, exportado como vault do Obsidian. Tudo roda no computador do jogador. O Claude (pelo login da assinatura) é opcional e recebe só texto.
 
-**Fora desta fundação:** captura própria de tela (atalho global), instalador, desenho do grafo dentro do app e consulta em linguagem natural. A seção 12 diz onde cada um entra.
+**Fora desta versão:** captura própria de tela (atalho global), instalador e desenho do grafo dentro do app. A seção 12 diz onde cada um entra.
 
 ## 2. Requisitos que moldaram a arquitetura
 | Requisito | Consequência no desenho |
@@ -36,7 +36,7 @@ O jogador cria o jogo e indica a pasta onde as capturas e os vídeos dele são g
   camada de análise: src/extracao (ocr, preprocessamento, gazetteer, llm, ia_publica, video),
   src/schema.py, src/grafo.py, src/exportar_vault.py
 ```
-Externos: Tesseract (OCR), FFmpeg (clipes), Ollama ou API de IA (opcionais), Obsidian (para ler o vault).
+Externos: Tesseract (OCR), FFmpeg (clipes), Ollama ou Claude Code (opcionais), Obsidian (para ler o vault).
 
 ## 4. Módulos
 | Módulo | Responsabilidade | Depende de |
@@ -50,6 +50,8 @@ Externos: Tesseract (OCR), FFmpeg (clipes), Ollama ou API de IA (opcionais), Obs
 | `nucleo/visao.py` | acha o modelo com visão no Ollama e marca na captura as linhas lidas | Ollama local |
 | `nucleo/leitura.py` | etapa cara por mídia: o texto da tela inteira e dos recortes (OCR); clipes por quadro | `extracao` |
 | `nucleo/consolidacao.py` | etapa barata do jogo inteiro: anotação base pelos nomes do dicionário e soma do LLM validado | `extracao` |
+| `nucleo/resumos.py` | revisão das entidades pela IA (resumo, tipo, outra grafia), passo 7b da rodada; `resumos.json` | IA do jogo |
+| `nucleo/jogos_instalados.py`, `nucleo/pastas_conhecidas.py` | sugestões do assistente: jogos registrados na Steam, Epic e GOG; pastas padrão das ferramentas de captura (Steam, NVIDIA, AMD, Xbox) | — |
 | `nucleo/canvas.py` | canvas do Obsidian (JSON Canvas) e miniaturas das capturas | `exportar_vault` (nomes), Pillow, FFmpeg |
 | `nucleo/pipeline.py` | orquestra uma rodada; progresso, cancelamento, relatório; grafo e vault | todos acima, `grafo`, `exportar_vault` |
 | `nucleo/obsidian.py` | abre o vault ou uma nota no Obsidian: o Obsidian só abre por link os vaults que conhece, então o vault do jogo é registrado no `obsidian.json` dele quando falta (só com o Obsidian fechado; aberto, o app explica como abrir a pasta como cofre) | — |
@@ -94,7 +96,7 @@ Cancelar vale entre mídias: o que foi lido fica guardado.
 |---|---|---|
 | `meta` | pasta de capturas, versão do esquema | — |
 | `midia` | caminho, tipo, tamanho, data (ordem do jogo), estado, erro, versão e JSON da leitura, tempo | OCR: poucos segundos por imagem; clipe ≈ metade da duração |
-| `llm` | resposta crua por (mídia, IA) | alguns segundos por mídia no 7B local, ou custo de API |
+| `llm` | resposta crua por (mídia, IA) | alguns segundos por mídia no 7B local, ou cota do Claude |
 | `anotacao` | anotação final por mídia (formato do gabarito) | milissegundos (derivada) |
 
 As mídias **não são copiadas**. Apagar um jogo é apagar a pasta dele.
@@ -109,13 +111,13 @@ As mídias **não são copiadas**. Apagar um jogo é apagar a pasta dele.
 | Para... | Mexa em |
 |---|---|
 | nova IA | subclasse de `Backend` em `src/extracao/ia_publica.py` (`docs/ia-publica.md`) |
-| novo jogo ou idioma | nada a escrever: crie o jogo na janela (**Novo jogo**) ou com `--jogo`; o idioma do OCR é a configuração `idioma_ocr` |
+| novo jogo ou idioma | nada a escrever: crie o jogo na janela (**Adicionar jogo**) ou com `--jogo`; o idioma do OCR é a configuração `idioma_ocr` |
 | nova fonte de captura | qualquer coisa que grave arquivos numa pasta já funciona; captura própria entra como um produtor de arquivos para a mesma pasta |
 | mudança no extrator | suba `VERSAO_LEITURA` em `leitura.py`: as mídias antigas são relidas na próxima rodada |
 | outro formato de saída | depois de `fundir()` em `pipeline._gerar` (o `grafo.json` já é a saída em JSON) |
 
 ## 9. Interface
-Um jogo por pasta, criada pelo usuário (**Novo jogo**; a lista mostra os jogos que existem em `jogos/`). O grafo não é desenhado no app: explora-se no Obsidian.
+Um jogo por pasta em `jogos/`, criada pelo assistente. O grafo não é desenhado no app: explora-se no Obsidian.
 
 | Tela | O que tem |
 |---|---|
@@ -138,11 +140,11 @@ vault/
 - **Quadro da partida (o mundo):** só informação do jogo (nomes, capturas, descrições, relações lidas). A relevância de cada entidade (capturas em que aparece + relações, relativa à partida) só decide a posição e o tamanho:
   - no alto, lado a lado, os protagonistas (os personagens mais presentes), com capturas e descrição;
   - abaixo, uma coluna por lugar principal: o lugar em cima e, embaixo, os sublugares, as facções, os personagens e as criaturas ligados a ele (relação lida; senão, telas em comum). Facção sem lugar e com membros também vira coluna. A coluna mais pesada fica no meio;
-  - embaixo, o restante em cartões menores (passado um limite, só links) e, por último, missões, itens, decisões e eventos em listas;
+  - embaixo, o restante em cartões menores (passado um limite, só links) e, por último, missões e itens em listas;
   - setas só para relações lidas entre vizinhos no quadro (mesma coluna, protagonistas, protagonista e cabeça de coluna); as demais ficam nas notas.
   - as descrições são os resumos da revisão (7b).
 - **Contexto de uma entidade, na própria nota:** personagens, criaturas, facções e lugares trazem o link para o mundo, até 4 capturas e *Vistos nas mesmas telas*. Não há canvas por entidade (duplicava cada uma no vault).
-- **Cores:** as do tema do Obsidian por tipo (verde personagem, ciano lugar, laranja facção, marrom criatura, amarelo item, vermelho decisão).
+- **Cores:** as do tema do Obsidian por tipo (verde personagem, ciano lugar, laranja facção, marrom criatura, amarelo item).
 - **Cartões são as notas**, não cópias: clicar abre a nota.
 - **Regerado a cada rodada:** ids estáveis, mas posições e conteúdo são refeitos. Anotações do jogador devem ficar num canvas próprio (que pode incorporar este).
 - Custo: poucos segundos para refazer tudo, mais um quadro do FFmpeg na primeira vez de cada clipe; ~45 KB por miniatura.
@@ -156,15 +158,15 @@ vault/
 - O gabarito é de um jogo só e serve apenas para medir; o aplicativo não o usa.
 
 ### Teste geral (2026-10-10): todas as screenshots e vídeos
-Conjunto `all`: 133 mídias (97 screenshots e 36 vídeos), qwen2.5:7b local, recortes genéricos, nomes aprendidos. Nenhuma mídia falhou. O gabarito cobre só parte das mídias (63); as demais são processadas, mas não entram na nota. "Acha" é a fração das entidades do gabarito que o programa encontrou; "acerta", a fração das que ele aponta que estão no gabarito (as ligações usam a mesma conta).
+Conjunto `all`: 133 mídias (97 screenshots e 36 vídeos), qwen2.5:7b local, recortes genéricos, nomes aprendidos. Nenhuma mídia falhou. O gabarito cobre só parte das mídias (63); as demais são processadas, mas não entram na nota. Números recalculados em 2026-11-23 com a ontologia 1.2 sobre as mesmas predições (decisão 006): sem as decisões, o gabarito tem 236 entidades e 46 ligações. "Acha" é a fração das entidades do gabarito que o programa encontrou; "acerta", a fração das que ele aponta que estão no gabarito (as ligações usam a mesma conta).
 
 | | Só OCR | OCR + IA local |
 |---|---|---|
 | Tempo desta etapa | 18 min 53 s | + 15 min 55 s |
-| Entidades no grafo / ligações / notas no vault | 31 / 0 / 31 | 120 / 25 / 120 |
+| Entidades no grafo / ligações | 31 / 0 | 120 / 25 |
 | Nomes no dicionário aprendido | 31 | 44 (13 ensinados pela IA) |
-| Entidades do gabarito: acha / acerta (de 100) | 30 / 63 | 61 / 60 |
-| Entidades (F1) | 0,41 | 0,61 |
+| Entidades do gabarito: acha / acerta (de 100) | 31 / 63 | 63 / 60 |
+| Entidades (F1) | 0,41 | 0,62 |
 | Ligações: acha / acerta (de 100) | 0 / 0 | 13 / 24 |
 | Ligações (F1) | 0,00 | 0,17 |
 | Tokens da IA (entrada / saída) | — | 222 mil / 28 mil |
@@ -179,19 +181,33 @@ Acertos por tipo de entidade (o gabarito tem entre parênteses):
 | criatura (19) | 0 | 15 |
 | item (15) | 0 | 5 |
 | missão (29) | 0 | 0 |
-| decisão (7) | 0 | 0 |
 
 Ligações que a IA acertou: `relacionado_a` 3 de 7, `localizado_em` 2 de 6 e `parte_de` 1 de 4; `ocorre_em` (0 de 12), `participa_de` (0 de 11), `obtido_em`, `concede` e `membro_de` não foram achadas.
 
 Leitura:
-- **Só OCR** acha uma parte pequena das entidades (os nomes que o dicionário aprende de legendas e repetições), mas o que aponta costuma estar certo; não produz criaturas, itens, missões, decisões nem ligações.
-- **A IA dobra o que se acha** (de 30 para 61 de cada 100), sobretudo personagens e criaturas, e traz as primeiras ligações, mas aponta mais coisas erradas: muitas entidades a mais no grafo (120 contra 31), parte delas fora do gabarito. Itens e ligações ainda acertam pouco.
-- **Missões e decisões não aparecem** com nenhuma configuração (decisão 005).
-- A IA gastou em média cerca de 1.700 tokens de entrada e 210 de saída por mídia; ao todo, estimativa de uns US$ 0,11 a US$ 0,36 para esta rodada nos modelos baratos das três nuvens (preços de tabela, conferir).
+- **Só OCR** acha uma parte pequena das entidades (os nomes que o dicionário aprende de legendas e repetições), mas o que aponta costuma estar certo; não produz criaturas, itens, missões nem ligações.
+- **A IA dobra o que se acha** (de 31 para 63 de cada 100), sobretudo personagens e criaturas, e traz as primeiras ligações, mas aponta mais coisas erradas: muitas entidades a mais no grafo (120 contra 31), parte delas fora do gabarito. Itens e ligações ainda acertam pouco.
+- **Missões:** nenhuma das 29 do gabarito foi achada nesta rodada (a IA propôs 3).
+- A IA gastou em média cerca de 1.700 tokens de entrada e 210 de saída por mídia.
 - Reservas: o gabarito é pequeno e de um jogo, a IA varia entre execuções, e o aprendizado de nomes foi ajustado no mesmo material.
 
+### Leitura de 2026-11-22: capturas novas, sem gabarito
+Jogo "The Witcher 3 Wild Hunt — Remastered", criado pela janela: 120 mídias novas (83 screenshots e 37 clipes), fora do gabarito, então sem precisão e revocação; a análise é feita à mão sobre o grafo, o banco do jogo e o log do Ollama (o app não grava o registro em disco). Duas rodadas: a primeira parou quando o servidor do Ollama caiu ("conexão recusada"; grafo parcial de 41 nós e 0 relações); a segunda, com `ollama serve` aberto à mão, continuou de onde parou (23:27 a 00:07) sem nenhum erro nas 146 chamadas.
+
+| Etapa | Resultado |
+|---|---|
+| Regiões (modelo de imagem `qwen2.5vl:7b`) | aprendidas em 5 capturas e 55 s, convergiu; a legenda cresceu (topo de 68% para 53% da altura), objetivo e avisos ficaram os genéricos |
+| OCR | 2,7 s por screenshot; clipes, 32 s em média (soma dos tempos por mídia) |
+| IA de texto (`qwen2.5:7b`) | 120 respostas: screenshot 6,5 s e ~1.480 tokens de entrada; clipe 10 s e ~2.380 tokens. **5 respostas perdidas** (4 clipes e 1 screenshot): passaram dos 700 tokens de saída (`num_predict`), o JSON veio cortado e foi descartado; 1 clipe passou dos 4.096 tokens de contexto (pedido de 4.546) e o Ollama cortou o pedido pela metade. Mais 9 screenshots sem nada a anotar |
+| Dicionário aprendido | 56 nomes |
+| Grafo | 107 nós (37 personagens, 34 locais, 17 itens, 10 criaturas, 6 facções, 2 missões, 1 evento) e 17 relações |
+
+- **Missões:** das 5 missões reais visíveis (avisos "MISSÃO ATUALIZADA!", "Contrato: …" e o diário), 4 chegaram ao grafo, mas só 1 com o tipo certo ("O Demônio do Poço"); as outras viraram personagem, criatura ou item, porque o tipo de um nome é votado entre capturas e a revisão o manteve. "Caçada Selvagem", uma facção, entrou como missão. Detalhe: decisão 006.
+- **Relações:** 17, várias duvidosas ("Geralt membro_de Nilfgaard", "Afogadores relacionado_a Grifo"); `relacionado_a` e `membro_de` ainda precisam de mais lastro.
+- **Decisões e eventos:** nenhuma decisão proposta; o único evento estava errado. Saíram da ontologia (decisão 006).
+
 ### Conclusões das medidas feitas durante o desenvolvimento
-- As regras de tela de um jogo eram a única fonte de missões, decisões e relações; sem elas (decisão 005), essas três somem. As demais entidades vêm do dicionário aprendido e da IA.
+- Sem as regras de tela de um jogo (decisão 005), decisões somem; missões continuam aparecendo pelos avisos genéricos de missão, mas com o tipo instável (decisão 006).
 - Os recortes de OCR valem a pena, mas recortes genéricos leem pior que recortes calibrados para um jogo.
 - Sem IA, o dicionário aprendido perde para uma lista escrita à mão sobretudo em criaturas; com IA local a diferença cai bastante (decisão 004).
 - Refinar as regiões só com a IA de texto piorou o resultado (rotula frase de menu como legenda); por isso vem desligado.
@@ -213,15 +229,14 @@ Executável: `empacotamento/gamemind.spec` (PyInstaller em modo pasta; `jogos/` 
 |---|---|---|
 | Instalador (POC II) | Inno Setup sobre o pacote do PyInstaller (seção 11) | levar Tesseract (Apache 2.0, com os idiomas) e FFmpeg (build LGPL) junto; Ollama continua instalação à parte |
 | Captura própria | novo produtor de arquivos para a pasta observada (atalho global + captura de tela) | o núcleo não muda |
-| Missões, decisões e relações sem regras de jogo | leitura com posição + IA de texto, ou IA que veja a imagem | hoje não há substituto das regras removidas (decisão 005; `docs/proximos-passos.md`) |
+| Tipo de missão estável | aviso de missão no texto como indício de tipo, acima do voto entre capturas; tirar prefixos do nome | as missões chegam ao grafo com o tipo errado (decisão 006; `docs/proximos-passos.md`) |
 | Notas editáveis | seção do usuário preservada dentro das notas geradas (marcador no Markdown) | hoje a nota gerada é reescrita a cada rodada; notas próprias devem ficar em arquivos à parte |
 | Grafo visual no app | `QWebEngineView` com Cytoscape.js ou `QGraphicsView` | só se o Graph view e os canvas do Obsidian não bastarem |
 | Recortes nas miniaturas | só o trecho da captura onde a entidade aparece | hoje a miniatura é a captura inteira |
 | Linha do tempo e resumo da sessão | nota gerada com a ordem de aparição (`primeira_vez`) e, com LLM, resumo só a partir das evidências | não depende das relações |
-| Contexto de sessão | ligar decisões e itens à missão ativa | depende de achar missões |
 
-## 13. Limites conhecidos da fundação
-- Sem regras de tela, o app não acha missões nem decisões, e sem IA não acha criaturas, itens nem relações (10.1). Os recortes de OCR são genéricos e podem ler pior em jogos com interface fora do padrão.
+## 13. Limites conhecidos
+- Missões chegam ao grafo, mas em geral com o tipo errado; decisões e eventos estão fora do escopo (decisão 006); sem IA, o app não acha criaturas, itens, missões nem relações (seção 10). Os recortes de OCR são genéricos e podem ler pior em jogos com interface fora do padrão.
 - A ordem do tempo de jogo vem da data do arquivo: copiar capturas para outra pasta muda a data (as ferramentas de captura costumam pôr data e hora no nome, que poderia servir de alternativa).
 - O nome do arquivo identifica a mídia nas fontes do grafo: dois arquivos de mesmo nome em pastas diferentes se confundem.
 - A primeira rodada de um jogo com muitas capturas é longa (OCR na CPU); as seguintes só leem o que é novo.

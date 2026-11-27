@@ -162,7 +162,7 @@ TRATAMENTOS = set("""mestre mestra comandante capitao capita senhor senhora sir 
 conde condessa duque duquesa general sargento tenente dom dona padre madre irmao irma""".split())
 CONECTORES = {"de", "da", "do", "das", "dos", "von", "van", "e"}
 GRAFIA_PARECIDA = 0.9   # duas grafias com esta semelhança (sem os espaços) são o mesmo nome lido com erro
-TIPOS_UNIFICAVEIS = ("personagem", "criatura", "faccao", "local")   # missões, itens e decisões têm nomes longos que se repetem de propósito
+TIPOS_UNIFICAVEIS = ("personagem", "criatura", "faccao", "local")   # missões e itens têm nomes longos que se repetem de propósito
 
 
 def _chave(nome: str, tipo: str) -> tuple[str, ...]:

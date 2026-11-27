@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 PASTAS = {"personagem": "Personagens", "criatura": "Criaturas", "local": "Locais", "missao": "Missoes",
-          "item": "Itens", "evento": "Eventos", "decisao": "Decisoes", "faccao": "Faccoes"}
+          "item": "Itens", "faccao": "Faccoes"}
 
 
 def arquivo(nome):
@@ -44,6 +44,8 @@ def exportar(g: dict, saida: Path, anexos: dict[str, list[str]] | None = None, a
         entrantes[r["objeto"]].append(r)
 
     for e in g["nos"]:
+        if e["tipo"] not in PASTAS:   # grafo antigo com tipos que saíram da ontologia (decisão, evento)
+            continue
         pasta = saida / PASTAS[e["tipo"]]
         pasta.mkdir(parents=True, exist_ok=True)
         fm = ["---", f"tipo: {e['tipo']}", f"tags: [{e['tipo']}]"]

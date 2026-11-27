@@ -4,7 +4,7 @@ O grafo tem poucas relações e muitas telas, então o canvas organiza pela rele
   relações lidas, relativo à maior da partida), cada um com a captura mais "dele", miniaturas e um resumo; dos lados, os vizinhos
   de cada destaque (quem se liga a ele: pessoas à esquerda, lugares à direita), com seta para relação lida e linha cinza para
   "vistos nas mesmas telas"; embaixo, o restante do mundo em cartões menores e, passado um limite, em listas de links; por
-  último, missões, itens, decisões e eventos só como listas (o jogo já os mostra). Todas as regras são relativas à própria
+  último, missões e itens só como listas (o jogo já os mostra). Todas as regras são relativas à própria
   partida, nada é específico de um jogo, e o quadro tem tamanho limitado mesmo com centenas de entidades.
 - o contexto de um personagem, criatura, facção ou lugar (capturas e "vistos nas mesmas telas") vai na própria nota dele
   (`contexto_nota`): um canvas por entidade duplicava cada uma no vault e no grafo do Obsidian.
@@ -29,9 +29,9 @@ log = logging.getLogger("gamemind")
 
 PASTA_MIDIA, CANVAS_PARTIDA = "_midia", "Quadro da partida.canvas"
 # cores do canvas: "1" a "6" seguem o tema do Obsidian (vermelho, laranja, amarelo, verde, ciano, roxo); hex para o resto
-CORES = {"missao": "6", "personagem": "4", "local": "5", "item": "3", "decisao": "1", "faccao": "2", "criatura": "#8d6e63", "evento": "#9e9e9e"}
+CORES = {"missao": "6", "personagem": "4", "local": "5", "item": "3", "faccao": "2", "criatura": "#8d6e63"}
 VERBOS = {"participa_de": "participa de", "ocorre_em": "ocorre em", "localizado_em": "fica em", "parte_de": "parte de", "concede": "concede",
-          "obtido_em": "obtido em", "gera": "gera", "membro_de": "membro de", "relacionado_a": "relacionado a"}
+          "obtido_em": "obtido em", "membro_de": "membro de", "relacionado_a": "relacionado a"}
 CARD_W, CARD_H, THUMB_H, GAP = 260, 60, 146, 20
 
 
@@ -254,10 +254,10 @@ class _Indice:
 # - no alto, lado a lado, os protagonistas (os personagens mais presentes);
 # - abaixo, uma coluna por lugar principal: o lugar em cima e, embaixo, os sublugares, as facções, os personagens e as criaturas
 #   ligados a ele; outro lugar, com os seus, é outra coluna ao lado. Facção sem lugar e com membros também pode ser coluna;
-# - embaixo, o restante em cartões menores (passado um limite, só links) e, por último, missões, itens, decisões e eventos.
+# - embaixo, o restante em cartões menores (passado um limite, só links) e, por último, missões e itens.
 TIPOS_MUNDO = ("personagem", "criatura", "faccao", "local")   # o contexto do mundo; o resto fica como referência
 ORDEM_NA_COLUNA = {"local": 0, "faccao": 1, "personagem": 2, "criatura": 3}
-REFERENCIA = (("missao", "Missões"), ("item", "Itens"), ("decisao", "Decisões"), ("evento", "Eventos"))
+REFERENCIA = (("missao", "Missões"), ("item", "Itens"))
 TITULO_TIPO = {"personagem": "Personagens", "criatura": "Criaturas", "faccao": "Facções", "local": "Lugares"}
 PESO_RELACAO = 1.5         # uma relação lida vale uma captura e meia
 FRACAO_PROTAGONISTA = 0.5  # protagonista: relevância de 50%+ da do personagem mais relevante (ou em toda parte)...
@@ -489,7 +489,7 @@ def canvas_partida(g: dict, mini: Miniaturas) -> Quadro:
         fim = max(fim, cy)
     y = fim + GAP_LINHA if resto else y
 
-    # por último: missões, itens, decisões e eventos, só como listas de links
+    # por último: missões e itens, só como listas de links
     x = -largura / 2 if colunas else 0.0
     for tipo, titulo in REFERENCIA:
         nos = [n for n in ix.nos if n["tipo"] == tipo]

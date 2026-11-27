@@ -70,9 +70,6 @@ Conteúdo que **não coube** em nenhum tipo, contado nas `observacoes` do gabari
 3. Reavaliar `evento` e `gera` na Semana 15 com os resultados do vídeo; remover na 1.1 se continuarem sem uso.
 4. Estender o gabarito com telas de recompensa, notificação de missão atualizada e cenas com consequência visível, para exercitar o que falta.
 
-## Efeito nos arquivos
-`docs/ontologia.md` (versão 1.1, identidade, estados, reserva, histórico), `src/ontologia.json`, `src/schema.py` e `src/exportar_vault.py` (versão, estados, `faccao`, `membro_de`), `docs/gabarito.md` (nova anotação `img_080`), `README.md` e `docs/proximos-passos.md`.
-
 ## Emenda 1 · tipo `faccao` e predicado `membro_de` (versão 1.1)
 
 **Motivo da reversão.** A decisão original usava "menos de 5%" como medida, mas esse número vinha só das observações que eu escrevi no gabarito, contra o total de anotações de entidade. Ao medir de outra forma, com OCR em todas as 64 screenshots que não são de tutorial, nomes de facção (Nilfgaard, Exército Imperial, Império, Escola do Lobo) apareceram em **11 telas, 17%**, e isso é um piso (o OCR não achou "Caçada Selvagem", que se sabe estar em dois glossários). Os dois números respondem a perguntas diferentes (entidades × telas), mas a segunda é a que importa para o produto: facção é o conceito não modelado mais frequente.

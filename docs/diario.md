@@ -21,4 +21,19 @@ Registro cronológico resumido. Conclusões do estudo: `docs/estudo-viabilidade.
 - Dicionário de nomes aprendido do texto lido, sem lista escrita à mão (decisão 004).
 - Testes de regiões: os recortes ajudam; recortes genéricos leem pior que os calibrados para um jogo; refinar os recortes com a IA local de texto não ajudou.
 - Retirado tudo o que era específico do Witcher 3 (decisão 005). Missões, decisões e relações ficam sem fonte até haver um substituto que não dependa de jogo.
-- Próximo: `docs/proximos-passos.md`.
+
+## 2026-10-12 · Testes do núcleo
+- Ponte entre núcleo e Qt (processamento em thread) e testes offline do núcleo e do conector de IA.
+
+## 2026-11-19 · Versão 0.1.0-beta
+- Biblioteca de jogos, assistente de novo jogo (sugere jogos instalados e pastas de captura), chat com a IA sobre o jogo, revisão e resumo das entidades pela IA, temas e guias de ajuda.
+- IAs cobradas por token retiradas: só Ollama local ou Claude pelo login da assinatura (`docs/ia-publica.md`).
+- Executáveis para Windows e Linux (PyInstaller) e release automática por tag; CI roda os testes sem precisar do Tesseract.
+
+## 2026-11-22 a 11-23 · Leitura nova e ontologia 1.2
+- Leitura de 120 capturas novas do Witcher 3 Remastered pela janela: regiões aprendidas em 5 capturas, 107 entidades e 17 relações. O Ollama caiu no meio; a rodada seguinte continuou de onde parou.
+- Logs: o servidor do Ollama caiu na primeira rodada; na segunda, 5 de 120 respostas da IA passaram do teto de 700 tokens e foram perdidas, e 1 pedido de clipe passou do contexto de 4.096 tokens.
+- Análise das missões: 5 das 8 propostas da IA eram missões reais, 4 chegaram ao grafo, mas só 1 com o tipo certo.
+- Ontologia 1.2: saem decisão, evento e `gera`; missão fica (decisão 006). O gabarito não mudou; o avaliador ignora o que saiu.
+
+Pendências: `docs/proximos-passos.md`.

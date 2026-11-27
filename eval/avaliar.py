@@ -2,9 +2,10 @@
 Uso: python eval/avaliar.py --gab data/gabarito --pred eval/predicoes [--sem-tipo] [--csv eval/resultados.csv] [--csv-quebras eval/quebras.csv]
 Cada arquivo de previsão deve ter o mesmo nome do arquivo do gabarito e o mesmo formato (src/schema.py).
 
-Relatório: total (micro) sem os elementos em reserva (ver "reserva" em src/ontologia.json), e quebras por
-tipo de entidade, por predicado e por tipo de tela, com a média simples entre tipos (macro) para o glossário
-não dominar o número. Os elementos em reserva (evento, gera) são relatados à parte."""
+Só conta o que está na ontologia atual (src/ontologia.json): entidades de tipos removidos (decisão, evento) e relações
+com predicado removido ou com uma ponta de tipo removido saem dos dois lados, gabarito e previsão. Relatório: total (micro) e
+quebras por tipo de entidade, por predicado e por tipo de tela, com a média simples entre tipos (macro) para o glossário não
+dominar o número."""
 import argparse
 import csv
 import json
@@ -25,25 +26,33 @@ def norm(s):
     return " ".join(s.lower().split())
 
 
-def mapa_aliases(entidades):
-    m = {}
+def mapas(entidades):
+    """(alias normalizado -> nome canônico normalizado, nome canônico normalizado -> tipo)"""
+    alias, tipo = {}, {}
     for canon, v in entidades.items():
-        m[norm(canon)] = norm(canon)
+        alias[norm(canon)] = norm(canon)
+        tipo[norm(canon)] = v.get("tipo", "")
         for a in v.get("aliases", []):
-            m[norm(a)] = norm(canon)
-    return m
+            alias[norm(a)] = norm(canon)
+    return alias, tipo
 
 
-def conjuntos(ann, m, com_tipo):
-    c = lambda n: m.get(norm(n), norm(n))  # noqa: E731
-    ents = {(c(e["nome"]), e["tipo"] if com_tipo else "") for e in ann.get("entidades", [])}
-    def rel(r):
+def conjuntos(ann, alias, tipo_global, tipos_ok, preds_ok, com_tipo):
+    """Entidades e relações de uma anotação, só com o que está na ontologia. Devolve também quantos itens saíram."""
+    c = lambda n: alias.get(norm(n), norm(n))  # noqa: E731
+    tipo_de = {**tipo_global, **{c(e["nome"]): e["tipo"] for e in ann.get("entidades", [])}}
+    ents_todas = ann.get("entidades", [])
+    ents = {(c(e["nome"]), e["tipo"] if com_tipo else "") for e in ents_todas if e["tipo"] in tipos_ok}
+    rels, fora = set(), sum(e["tipo"] not in tipos_ok for e in ents_todas)
+    for r in ann.get("relacoes", []):
         a, b = c(r["sujeito"]), c(r["objeto"])
+        if r["predicado"] not in preds_ok or any(tipo_de.get(x) and tipo_de[x] not in tipos_ok for x in (a, b)):
+            fora += 1
+            continue
         if r["predicado"] in SIMETRICOS and a > b:  # (A, B) e (B, A) são a mesma relação
             a, b = b, a
-        return (a, r["predicado"], b)
-    rels = {rel(r) for r in ann.get("relacoes", [])}
-    return ents, rels
+        rels.add((a, r["predicado"], b))
+    return ents, rels, fora
 
 
 def prf(tp, fp, fn):
@@ -90,31 +99,29 @@ a = ap.parse_args()
 gab, pred = Path(a.gab), Path(a.pred)
 raiz = Path(__file__).resolve().parent.parent
 ont = json.loads((raiz / "src" / "ontologia.json").read_text(encoding="utf-8"))
-reserva = set(ont.get("reserva", []))  # tipos e predicados em reserva
-m = mapa_aliases(json.loads((gab / "entidades.json").read_text(encoding="utf-8")))
+TIPOS, PREDS = set(ont["tipos"]), set(ont["predicados"])
+alias, tipo_global = mapas(json.loads((gab / "entidades.json").read_text(encoding="utf-8")))
 
 tot = {"e": [0, 0, 0], "r": [0, 0, 0]}
 por_tipo = defaultdict(lambda: [0, 0, 0])
 por_pred = defaultdict(lambda: [0, 0, 0])
 por_tela = defaultdict(lambda: [0, 0, 0])
-em_reserva = defaultdict(lambda: [0, 0, 0])
-linhas = []
+linhas, ignorados = [], 0
 for g in sorted(p for p in gab.glob("*.json") if p.name != "entidades.json"):
     pp = pred / g.name
     if not pp.exists():
         print(f"[sem previsão] {g.name}")
         continue
-    gj = json.loads(g.read_text(encoding="utf-8"))
-    ge, gr = conjuntos(gj, m, not a.sem_tipo)
-    pe, pr = conjuntos(json.loads(pp.read_text(encoding="utf-8")), m, not a.sem_tipo)
+    gj, pj = json.loads(g.read_text(encoding="utf-8")), json.loads(pp.read_text(encoding="utf-8"))
+    ge, gr, fora = conjuntos(gj, alias, tipo_global, TIPOS, PREDS, not a.sem_tipo)
+    pe, pr, _ = conjuntos(pj, alias, tipo_global, TIPOS, PREDS, not a.sem_tipo)
+    ignorados += fora
     # a quebra por tipo usa sempre o tipo, mesmo no modo brando
-    gt, _ = conjuntos(gj, m, True)
-    pt, _ = conjuntos(json.loads(pp.read_text(encoding="utf-8")), m, True)
+    gt, _, _ = conjuntos(gj, alias, tipo_global, TIPOS, PREDS, True)
+    pt, _, _ = conjuntos(pj, alias, tipo_global, TIPOS, PREDS, True)
     linha = {"arquivo": g.name}
     for chave, G, P in (("e", ge, pe), ("r", gr, pr)):
-        # x[1] é o tipo (entidades) ou o predicado (relações); ambos podem estar em reserva
-        G_, P_ = {x for x in G if x[1] not in reserva}, {x for x in P if x[1] not in reserva}
-        tp, fp, fn = len(G_ & P_), len(P_ - G_), len(G_ - P_)
+        tp, fp, fn = len(G & P), len(P - G), len(G - P)
         soma(tot, chave, tp, fp, fn)
         p, r, f = prf(tp, fp, fn)
         linha.update({f"{chave}_precisao": round(p, 2), f"{chave}_revocacao": round(r, 2), f"{chave}_f1": round(f, 2)})
@@ -125,32 +132,25 @@ for g in sorted(p for p in gab.glob("*.json") if p.name != "entidades.json"):
     for t in {x[1] for x in gt | pt}:
         G_, P_ = {x for x in gt if x[1] == t}, {x for x in pt if x[1] == t}
         tp, fp, fn = len(G_ & P_), len(P_ - G_), len(G_ - P_)
-        if t in reserva:
-            soma(em_reserva, f"entidade {t}", tp, fp, fn)
-        else:
-            soma(por_tipo, t, tp, fp, fn)
-            soma(por_tela, tela, tp, fp, fn)
-    _, gr_ = conjuntos(gj, m, True)
-    _, pr_ = conjuntos(json.loads(pp.read_text(encoding="utf-8")), m, True)
-    for pdc in {x[1] for x in gr_ | pr_}:
-        G_, P_ = {x for x in gr_ if x[1] == pdc}, {x for x in pr_ if x[1] == pdc}
-        tp, fp, fn = len(G_ & P_), len(P_ - G_), len(G_ - P_)
-        soma(em_reserva if pdc in reserva else por_pred, f"relação {pdc}" if pdc in reserva else pdc, tp, fp, fn)
+        soma(por_tipo, t, tp, fp, fn)
+        soma(por_tela, tela, tp, fp, fn)
+    for pdc in {x[1] for x in gr | pr}:
+        G_, P_ = {x for x in gr if x[1] == pdc}, {x for x in pr if x[1] == pdc}
+        soma(por_pred, pdc, len(G_ & P_), len(P_ - G_), len(G_ - P_))
 
 print()
 for chave, nome in (("e", "Entidades"), ("r", "Relações")):
     p, r, f = prf(*tot[chave])
-    print(f"TOTAL {nome} (micro, sem reserva): precisão={p:.2f} revocação={r:.2f} F1={f:.2f}")
+    print(f"TOTAL {nome} (micro): precisão={p:.2f} revocação={r:.2f} F1={f:.2f}")
+if ignorados:
+    print(f"({ignorados} anotações do gabarito fora da ontologia {ont['versao']} ignoradas: "
+          f"{', '.join(ont.get('removidos', {}).get('tipos', []))} e relações ligadas a eles)")
 
 quebras = []
 if not a.sem_quebras and linhas:
     tabela("Entidades por tipo de entidade (tipo exato)", por_tipo, quebras, "tipo_entidade")
     tabela("Relações por predicado", por_pred, quebras, "predicado")
     tabela("Entidades por tipo de tela (do gabarito)", por_tela, quebras, "tipo_tela")
-    if em_reserva:
-        tabela("Em reserva (relatado à parte, fora do total)", em_reserva, quebras, "reserva")
-    else:
-        print(f"\nEm reserva ({', '.join(sorted(reserva))}): nenhum caso no gabarito ou na previsão.")
 
 if a.csv and linhas:
     with open(a.csv, "w", newline="", encoding="utf-8") as fh:

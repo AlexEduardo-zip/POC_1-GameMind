@@ -1,128 +1,97 @@
-# Ontologia do GameMind (versão 1.1, congelada em 2026-10-08)
+# Ontologia do GameMind (versão 1.2, 2026-11-23)
 
-A análise e as decisões do fechamento estão em `docs/decisoes/002-ontologia-1-0.md`, com a emenda que criou a 1.1 (tipo `faccao` e predicado `membro_de`). Mudanças depois deste ponto só entram como 1.2, com nova decisão registrada.
+Fonte de verdade: `src/ontologia.json` e `src/schema.py`. Fechamento da 1.0/1.1: decisão 002; retirada de decisão e evento na 1.2: decisão 006.
 
-## Objetivo e princípios
-- **Simples:** 8 tipos e 9 relações, o suficiente para representar a jornada do jogador.
-- **Alinhada ao jogo:** os tipos seguem as seções do Journal do The Witcher 3 (Quests, Characters, Locations, Monsters, Formula, Ingredients, Glossary, Tutorials).
+## Princípios
+- **Simples:** 6 tipos e 8 relações, focados no contexto do mundo (quem, onde, de qual grupo) e nas missões que aparecem na tela.
 - **Só o que o jogador viu:** cada elemento nasce de uma fonte (screenshot ou clipe), o que evita spoiler.
+- **Reconhecível sem regras de jogo:** só ficam tipos que o texto lido permite achar em qualquer jogo.
 - **Avaliável:** tudo o que está aqui pode ser anotado no gabarito e comparado com a previsão.
-- **Reaproveitável:** tipos e relações genéricos; o que é específico do jogo vai em `subtipo`, texto livre e não avaliado.
+- **Reaproveitável:** o que é específico do jogo vai em `subtipo`, texto livre e não avaliado.
 
 Método: roteiro simplificado de Noy e McGuinness (2001): escopo e perguntas, termos, classes, relações, atributos e exemplos.
 
-## Perguntas que o grafo deve responder
+## Perguntas que o grafo responde
 | Pergunta do jogador | Como o grafo responde |
 |---|---|
-| Quem é X e onde o vi? | nota do personagem, com `localizado_em` e as fontes |
-| Que missões estão em andamento e onde? | missões com `estado` e `ocorre_em` |
-| Quem me deu essa missão? | `concede` |
-| Quem participou desta missão ou evento? | `participa_de` (relações recebidas) |
-| O que decidi e o que isso gerou? | decisão `parte_de` missão e `gera` evento |
+| Quem é X e onde o vi? | nota da entidade, com `localizado_em`, as capturas e quem foi visto junto |
+| Que missões vi e onde? | missões com `estado` e `ocorre_em` |
+| Quem me deu essa missão? Quem participou? | `concede`, `participa_de` |
 | Onde achei este item? | `localizado_em` ou `obtido_em` |
-| Como X e Y se relacionam? | `relacionado_a` com `rotulo` |
 | A que grupo X pertence? | `membro_de` |
+| Como X e Y se relacionam? | `relacionado_a` com `rotulo` |
 
 ## Tipos
-| Tipo | Definição | Subtipos sugeridos (texto livre) | Seção do Journal | Exemplo |
-|---|---|---|---|---|
-| personagem | Pessoa com nome e papel na história | protagonista, aliado, comandante | Characters | Vesemir |
-| criatura | Monstro ou animal do bestiário | grifo, espectro | Monsters | Royal Griffin |
-| local | Região, cidade, construção ou ponto de interesse | região, cidade, taverna | Locations | White Orchard |
-| missao | Missão principal, secundária, contrato ou caça ao tesouro | principal, secundaria, contrato, caca_ao_tesouro | Quests | Lilac and Gooseberries |
-| item | Objeto, arma, ingrediente, fórmula ou livro | ingrediente, formula, arma, livro | Ingredients, Formula | Buckthorn |
-| evento | Acontecimento com começo e fim (cena, ataque, encontro) | n/a | atualizações e cenas | Wild Hunt attack on the convoy |
-| decisao | Escolha do jogador com possível consequência | n/a | escolhas de diálogo | Answers to Emhyr about Letho |
-| faccao | Grupo organizado com nome próprio (reino, exército, ordem, escola, organização) | reino, exército, escola, organização | texto de glossário, diário e quadros de avisos | Nilfgaard, Escola do Lobo |
+| Tipo | Definição | Subtipos sugeridos (texto livre) | Exemplo |
+|---|---|---|---|
+| personagem | Pessoa ou ser com nome próprio e papel na história | protagonista, aliado, comandante | Vesemir |
+| criatura | Monstro ou animal do bestiário, espécie ou indivíduo nomeado | grifo, espectro | Grifo |
+| local | Região, cidade, construção ou ponto de interesse | região, cidade, taverna | Pomar Branco |
+| missao | Missão principal, secundária, contrato ou caça ao tesouro | principal, secundaria, contrato | O Monstro de Pomar Branco |
+| item | Objeto, arma, ingrediente, fórmula ou livro | ingrediente, fórmula, arma, livro | Carta de Yennefer |
+| faccao | Grupo organizado com nome próprio (reino, exército, ordem, escola) | reino, exército, escola | Nilfgaard, Escola do Lobo |
 
 Regras de fronteira:
-- **Facção × local:** "Nilfgaard" como povo ou exército é facção; "Guarnição Nilfgaardiana" como lugar é local. Se o nome for igual, o sufixo desambigua, como nas missões.
-- **Facção só com nome escrito:** como nos demais tipos, vale o nome visível na tela, e relações entre facções (aliança, guerra) ficam de fora.
-- **Evento × decisão:** se o jogador escolheu, é decisão; se apenas aconteceu, é evento.
-- **Glossário:** se a entrada descreve personagem, local ou criatura, usa-se o tipo correspondente. Conceitos abstratos ficam fora na versão 0.1.
-
-## Elementos em reserva
-`evento` e `gera` não têm nenhum uso no gabarito (54 arquivos). Seguem na 1.1 porque vídeo de cutscene pode trazer eventos, mas ficam fora das métricas principais e são reavaliados na avaliação comparativa (Semana 15); sem uso real até lá, saem na 1.1.
+- **Facção × local:** "Nilfgaard" como povo ou exército é facção; "Guarnição Nilfgaardiana" como lugar é local.
+- **Missão × criatura:** "O Monstro de Pomar Branco" no aviso de missão é missão; o monstro em si, no bestiário, é criatura.
+- **Só nome escrito:** vale o nome visível na tela; relações entre facções (aliança, guerra) ficam de fora.
+- **Glossário:** se a entrada descreve personagem, local ou criatura, usa-se o tipo correspondente; conceitos abstratos ficam fora.
 
 ## Relações
 | Predicado | Domínio → alcance | Significado | Exemplo |
 |---|---|---|---|
-| participa_de | personagem, criatura → missão, evento | Atua na missão ou evento | Vesemir participa_de Lilac and Gooseberries |
-| ocorre_em | missão, evento → local | Onde acontece | Imperial Audience ocorre_em Vizima |
-| localizado_em | personagem, criatura, item → local | Onde está ou foi encontrado | Buckthorn localizado_em White Orchard |
-| parte_de | local → local; missão → missão; decisão, evento → missão | Composição ou subordinação | The Beast of White Orchard parte_de Lilac and Gooseberries |
-| concede | personagem → missão | Quem dá a missão | Peter Saar Gwynleve concede The Beast of White Orchard |
-| obtido_em | item → missão, evento | Onde ou como foi obtido | recompensa de missão |
-| gera | decisão, evento → evento | Consequência | decisão gera evento |
+| participa_de | personagem, criatura → missão | Atua na missão | Vesemir participa_de Lilases e Groselhas |
+| ocorre_em | missão → local | Onde acontece | O Monstro de Pomar Branco ocorre_em Pomar Branco |
+| localizado_em | personagem, criatura, item → local | Onde está ou foi encontrado | Geralt localizado_em Pomar Branco |
+| parte_de | local → local; missão → missão | Um lugar dentro de outro; etapa de uma missão | Taverna de Pomar Branco parte_de Pomar Branco |
+| concede | personagem → missão | Quem dá a missão | quem assina o contrato no quadro de avisos |
+| obtido_em | item → missão | Recompensa de uma missão | item recebido ao concluir a missão |
 | membro_de | personagem, criatura → facção | Pertence ao grupo | Vesemir membro_de Escola do Lobo |
-| relacionado_a | personagem, criatura → personagem, criatura | Vínculo entre eles, com `rotulo` | Yennefer relacionado_a Geralt (rótulo "ex-amantes") |
+| relacionado_a | personagem, criatura → personagem, criatura | Vínculo entre eles, com `rotulo` | Yennefer de Vengerberg relacionado_a Geralt de Rívia ("ex-amantes") |
 
-`rotulo` guarda o tipo de vínculo (aliado, inimigo, mentor, familiar) e não entra na avaliação. Isso mantém poucos predicados e ainda permite distinguir vínculos na nota do Obsidian.
+`rotulo` guarda o tipo de vínculo (aliado, inimigo, mentor, familiar) e não entra na avaliação.
 
 ```mermaid
 flowchart LR
   personagem -->|participa_de| missao
-  personagem -->|participa_de| evento
   criatura -->|participa_de| missao
-  missao -->|ocorre_em| local
-  evento -->|ocorre_em| local
-  personagem -->|localizado_em| local
-  item -->|localizado_em| local
   personagem -->|concede| missao
-  item -->|obtido_em| missao
-  decisao -->|parte_de| missao
-  decisao -->|gera| evento
+  missao -->|ocorre_em| local
   missao -->|parte_de| missao
+  item -->|obtido_em| missao
+  personagem -->|localizado_em| local
+  criatura -->|localizado_em| local
+  item -->|localizado_em| local
   local -->|parte_de| local
-  personagem -->|relacionado_a| personagem
   personagem -->|membro_de| faccao
   criatura -->|membro_de| faccao
+  personagem -->|relacionado_a| personagem
+  criatura -->|relacionado_a| personagem
 ```
 
 ## Atributos
-**Por item anotado** (`src/schema.py`): nome, tipo, subtipo, estado (só missão: ativa, disponivel, concluida ou falhou; `disponivel` é o contrato visto em quadro de avisos e ainda não aceito) e evidência.
+- **Por item anotado** (`src/schema.py`): nome, tipo, subtipo, estado (só missão: ativa, disponivel, concluida ou falhou; `disponivel` é o contrato visto no quadro de avisos e ainda não aceito) e evidência.
+- **No grafo** (`src/grafo.py`): nome canônico, aliases, tipo, subtipo, estado (o mais recente vence), descrição, `primeira_vez` (arquivo em que apareceu primeiro, na ordem do jogo) e fontes; nas arestas, rótulo e fontes.
 
-**No grafo consolidado** (`src/grafo.py`): nome canônico, aliases, tipo, subtipo, descrição, estado (o mais recente vence), `primeira_vez` (arquivo em que apareceu primeiro, na ordem do jogo) e fontes com evidência; nas arestas, rótulo e fontes. `confianca` fica prevista para a extração com IA.
-
-**Decisões:** a decisão é um nó ligado à missão (`parte_de`) e ao evento que gera (`gera`). A opção escolhida e as alternativas ficam na descrição ou em observações, em texto livre.
-
-## Identidade e fusão de entidades
-- Chave: nome canônico normalizado (sem acento nem maiúsculas). O tipo **não** entra na chave, porque `grafo.py` e o validador resolvem nomes sem olhar o tipo.
-- Aliases apontam para o nome canônico (ex.: "Geralt" e "White Wolf" para "Geralt of Rivia").
-- Mesmo nome para tipos diferentes é desambiguado com sufixo no nome canônico, como "Kaer Morhen (missão)" para a missão que tem o nome da fortaleza.
-- Quando o mesmo elemento aparece com nomes diferentes, vale o nome da fonte mais completa.
-- Um idioma só para os nomes: o do jogo usado no projeto.
+## Identidade e fusão
+- Chave: nome canônico normalizado (sem acento nem maiúsculas); o tipo não entra na chave.
+- Aliases apontam para o nome canônico ("Geralt" e "Lobo Branco" para "Geralt de Rívia").
+- Mesmo nome para tipos diferentes leva sufixo no nome canônico, como "Kaer Morhen (missão)".
+- Quando o mesmo elemento aparece com nomes diferentes, vale o nome da forma mais completa. Um idioma só para os nomes: o do jogo.
 
 ## Anti-spoiler
-- Toda entidade e relação tem pelo menos uma fonte.
-- Descrições e atributos vêm só do conteúdo visto; nada é importado de wikis.
+- Toda entidade e relação tem pelo menos uma fonte; descrições vêm só do que foi visto, nada de wikis.
 - `primeira_vez` permite consultar "o que sei até aqui".
-- Não há relação de ordem entre missões (`precede`), porque a missão seguinte pode ser spoiler.
+- Não há relação de ordem entre missões (`precede`): a missão seguinte pode ser spoiler.
 
-## Fora do escopo da versão 1.1
-Relações entre facções (aliança, guerra, hierarquia), atributos de combate de itens, Gwent, cronologia detalhada, relação de ordem entre missões, conceitos abstratos do glossário e transcrição completa de falas.
+## Fora do escopo
+Decisões e eventos (decisão 006), relações entre facções, atributos de combate de itens, Gwent e cartas, conceitos abstratos do glossário e transcrição de falas.
 
-## Decisões fechadas
-1. `criatura` é tipo separado, porque o Journal tem a seção Monsters.
-2. Oito relações; aliado e inimigo viram `relacionado_a` com rótulo.
-3. Decisão é um nó, ligada por `parte_de` e `gera`.
-4. Conceitos abstratos do glossário ficam fora (menos de 5% do conteúdo do corpus).
-5. Nomes no idioma do jogo: português do Brasil (pt-BR). Os exemplos em `docs/exemplo/` seguem em inglês e só demonstram o pipeline.
-6. `evento` e `gera` em reserva; chave de identidade sem tipo; estado `disponivel` incluído (decisão 002).
-7. Facção entra como tipo, com `membro_de` como único predicado novo (emenda 1.1 da decisão 002, 2026-10-08).
-
-## Validação (feita em 2026-10-08)
-- Gabarito com 63 arquivos anotados com esta ontologia (inclui clipes novos). Com facções incluídas, sobra fora de escopo só Gwent, cartas e categorias do bestiário, em menos de 3% do conteúdo (limite de revisão: 10%).
-- `python scripts/validar_gabarito.py data/gabarito`: 0 problemas (tipos, nomes e domínio e alcance dos predicados).
-- Das 7 perguntas do jogador, 6 são respondidas pelo grafo; "o que isso gerou?" só até a decisão, por não haver consequência na tela.
+## Gabarito antigo
+O gabarito foi anotado com a 1.1 e não foi alterado: as 7 decisões (e as relações delas) continuam nos arquivos e são ignoradas por `scripts/validar_gabarito.py` e `eval/avaliar.py`. Validação atual: 63 itens, 0 problemas.
 
 ## Histórico
 - 0.1 (2026-10-02): 7 tipos, 8 relações, rascunho.
-- 1.0 (2026-10-08): congelada. Ajustes de definição: estado `disponivel`, chave sem tipo, `evento` e `gera` em reserva.
-- 1.1 (2026-10-08): tipo `faccao` e predicado `membro_de`, depois de medir que nomes de facção aparecem em pelo menos 17% das telas que não são tutorial. Nenhuma outra mudança.
-
-## Fontes consultadas
-- Witcher Wiki (Fandom), página do Journal: seções do diário do jogo.
-- Giant Bomb, The Witcher 3: glossário do jogo com personagens, bestiário e mecânicas.
-- Guias e listas de missões do prólogo (guides4gamers, game-checklists, game8): exemplo do grafo.
-- Noy e McGuinness (2001), Ontology Development 101.
+- 1.0 (2026-10-08): congelada; estado `disponivel`, chave sem tipo, `evento` e `gera` em reserva.
+- 1.1 (2026-10-08): tipo `faccao` e predicado `membro_de` (decisão 002).
+- 1.2 (2026-11-23): saem `decisao`, `evento` e `gera`; missão fica (decisão 006).

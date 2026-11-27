@@ -18,7 +18,7 @@ from extracao.ia_publica import ErroConector, criar_backend
 from extracao.llm import OllamaBackend
 from exportar_vault import PASTAS, arquivo, exportar
 from grafo import fundir
-from schema import Anotacao
+from schema import Anotacao, filtrar
 
 from .config import Config
 from .canvas import gerar as gerar_canvas
@@ -323,7 +323,7 @@ class Pipeline:
         validas = []
         for m, _ in leituras:
             try:
-                validas.append(Anotacao(**anotacoes[m.id]))
+                validas.append(Anotacao(**filtrar(anotacoes[m.id])[0]))   # sem tipos que saíram da ontologia
             except ValueError as e:
                 if avisar:
                     log.warning("anotação inválida de %s ignorada: %s", m.nome, e)

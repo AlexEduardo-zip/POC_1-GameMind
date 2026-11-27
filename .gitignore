@@ -9,11 +9,16 @@ vault_output/*
 *.mkv
 .env
 grafo.json
-docs/exemplo/vault/.obsidian/workspace.json
-eval/predicoes/
 .obsidian/
 jogos/
+# Saídas de eval/ ficam fora, menos as da rodada geral (conjunto all, 133 mídias)
+eval/predicoes/*
+!eval/predicoes/all_sem_ia/
+!eval/predicoes/all_com_ia/
 eval/resultado_*.json
-eval/vaults/
+!eval/resultado_all.json
+eval/vaults/*
+!eval/vaults/all_sem_ia/
+!eval/vaults/all_com_ia/
 build/
 dist/

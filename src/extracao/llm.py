@@ -48,9 +48,9 @@ REGRAS:
 3. Relação só se uma frase do texto a afirma com clareza; na dúvida, não crie. Sujeito e objeto precisam estar entre as entidades da lista "JÁ DETECTADO" ou entre as que você listou, com a mesma grafia.
    - Aparecer na mesma lista, tela ou entrada NÃO é relação. Por exemplo, a lista de personagens de um glossário não relaciona os personagens entre si.
    - membro_de só se o texto diz que a pessoa pertence ao grupo ("membro da Guarda do Norte").
-   - participa_de: personagem que o objetivo ou a frase liga à missão ("Siga o Aldric" na missão X). ocorre_em: missão ou evento que o texto situa num local. obtido_em: item que o texto dá como recompensa de uma missão.
+   - participa_de: personagem que o objetivo ou a frase liga à missão ("Siga o Aldric" na missão X). ocorre_em: missão que o texto situa num local. obtido_em: item que o texto dá como recompensa de uma missão.
 4. Item: só com nome próprio em destaque (ficha com título em maiúsculas, recompensa ou objetivo). Nunca anote rótulos de espaço de equipamento, atributos (vida, dano), botões, abas ou menus, nem o equipamento em uso.
-5. Não anote: categorias de listas da interface, minijogos e cartas, controles e dicas de tutorial, nem grupos de pessoas genéricos ("recrutas", "povo").
+5. Não anote: opções de diálogo, categorias de listas da interface, minijogos e cartas, controles e dicas de tutorial, nem grupos de pessoas genéricos ("recrutas", "povo").
 6. Em "JÁ DETECTADO" estão as entidades que outras etapas já acharam na tela (tipo: nome). Não as repita; use-as nas relações quando o texto permitir.
 Exemplo (texto inventado): "MISSÃO ATUALIZADA! O CAMPO DE FEIRA. Fale com Lena na estalagem de Vale Claro." com JÁ DETECTADO "missao: O Campo de Feira" deve gerar as entidades Lena (personagem), Vale Claro (local), estalagem de Vale Claro (local) e as relações Lena participa_de O Campo de Feira, O Campo de Feira ocorre_em Vale Claro.
 Responda só com o JSON pedido."""

@@ -10,7 +10,7 @@ Aplicativo desktop (PySide6) que lê capturas e clipes de um jogo (OCR + IA opci
 - Limites e regras são relativos à própria partida (frações, percentis), não números fixos do jogo de teste.
 
 ## Estrutura
-- `src/gamemind/nucleo/` — núcleo sem interface: `pipeline.py` (rodada), `dicionario.py`, `regioes.py` + `visao.py` (modelo de imagem), `consolidacao.py`, `canvas.py` (Quadro da partida), `resumos.py`, `repositorio.py` (SQLite do jogo).
+- `src/gamemind/nucleo/` — núcleo sem interface: `pipeline.py` (rodada), `dicionario.py`, `regioes.py` + `visao.py` (modelo de imagem), `consolidacao.py`, `canvas.py` (Quadro da partida), `resumos.py`, `chat.py`, `repositorio.py` (SQLite do jogo).
 - `src/gamemind/ui/` (janela) e `src/gamemind/cli.py` só chamam o núcleo.
 - `src/extracao/` — OCR, gazetteer, conectores de IA (`llm.py` Ollama, `ia_publica.py`). `src/grafo.py`, `src/exportar_vault.py`.
 - `tests/` — testes offline. `scripts/` — avaliações. `docs/arquitetura.md` — referência técnica.
@@ -29,9 +29,10 @@ Aplicativo desktop (PySide6) que lê capturas e clipes de um jogo (OCR + IA opci
 ## Como trabalhar aqui
 - Edite código com a ferramenta Edit. Scripts Python em heredoc para substituir trechos quebram com `\n` e aspas (aconteceu várias vezes); use-os só para trocas simples, sem escapes.
 - Comandos longos (avaliações, `ollama pull`) em segundo plano; não reler arquivos que acabou de editar.
-- Não commitar sem pedido. `eval/` e `data/raw/` são ignorados pelo git.
+- Não commitar sem pedido. `data/raw/` e as saídas de `eval/` (predições, resultados, vaults) são ignorados pelo git, menos as da rodada geral (`all`), versionadas como referência.
 
 ## Documentação — curta
+- Cada assunto tem um lugar só: `docs/visao-geral.md` (linguagem simples e resultados), `docs/arquitetura.md` (técnico), `docs/proximos-passos.md` (pendências), `docs/diario.md` (histórico). Aponte para o documento em vez de repetir.
 - `docs/arquitetura.md` descreve o que o sistema faz hoje, em poucas linhas por assunto. Constantes, limiares e o porquê de cada detalhe ficam no docstring do código, não na doc.
 - Não colar histórico de tentativas nem tabelas de experimento. Resultado medido entra como uma linha em "Resultados" (o número final e a condição).
 - README: só visão geral, instalação e comandos.

@@ -1,21 +1,23 @@
-"""Esquema do GameMind, versão 1.1 da ontologia (ver docs/ontologia.md).
-Usado no gabarito e, depois, como formato de saída da extração."""
+"""Esquema do GameMind, versão 1.2 da ontologia (ver docs/ontologia.md).
+Formato do gabarito e da saída da extração. Decisão e evento saíram na 1.2 (decisão 006): anotações antigas com eles passam
+por `filtrar()` antes de virar `Anotacao`."""
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
-TipoEntidade = Literal["personagem", "criatura", "local", "missao", "item", "evento", "decisao", "faccao"]
+TipoEntidade = Literal["personagem", "criatura", "local", "missao", "item", "faccao"]
 Predicado = Literal[
-    "participa_de",   # personagem/criatura -> missão/evento
-    "ocorre_em",      # missão/evento -> local
+    "participa_de",   # personagem/criatura -> missão
+    "ocorre_em",      # missão -> local
     "localizado_em",  # personagem/criatura/item -> local
-    "parte_de",       # local -> local; missão -> missão; decisão/evento -> missão
+    "parte_de",       # local -> local; missão -> missão
     "concede",        # personagem -> missão
-    "obtido_em",      # item -> missão/evento
-    "gera",           # decisão/evento -> evento
+    "obtido_em",      # item -> missão
     "membro_de",      # personagem/criatura -> facção
     "relacionado_a",  # personagem/criatura -> personagem/criatura (usar `rotulo`)
 ]
+TIPOS = set(TipoEntidade.__args__)
+PREDICADOS = set(Predicado.__args__)
 SIMETRICOS = {"relacionado_a"}  # relações sem direção: (A, B) e (B, A) são a mesma
 TipoTela = Literal["dialogo", "escolhas", "diario", "item", "mapa", "glossario", "hud", "cutscene", "outro"]
 
@@ -42,3 +44,20 @@ class Anotacao(BaseModel):
     entidades: list[Entidade] = Field(default_factory=list)
     relacoes: list[Relacao] = Field(default_factory=list)
     observacoes: str = ""
+
+
+def filtrar(ann: dict, tipo_de: dict[str, str] | None = None) -> tuple[dict, int]:
+    """Tira de uma anotação (dict) o que está fora da ontologia: entidades de tipos removidos e relações com predicado removido
+    ou com uma ponta de tipo removido. `tipo_de` (nome -> tipo) ajuda a saber o tipo de uma ponta que não está nas entidades
+    da própria anotação. Devolve a anotação filtrada e quantos itens saíram."""
+    ents = ann.get("entidades", [])
+    tipos = {**(tipo_de or {}), **{e.get("nome", ""): e.get("tipo", "") for e in ents}}
+    fica_e = [e for e in ents if e.get("tipo") in TIPOS]
+
+    def valida(r: dict) -> bool:
+        pontas = (tipos.get(r.get("sujeito", ""), ""), tipos.get(r.get("objeto", ""), ""))
+        return r.get("predicado") in PREDICADOS and not any(t and t not in TIPOS for t in pontas)
+
+    rels = ann.get("relacoes", [])
+    fica_r = [r for r in rels if valida(r)]
+    return {**ann, "entidades": fica_e, "relacoes": fica_r}, (len(ents) - len(fica_e)) + (len(rels) - len(fica_r))

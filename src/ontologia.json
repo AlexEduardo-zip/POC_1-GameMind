@@ -1,25 +1,26 @@
 {
-  "versao": "1.1",
+  "versao": "1.2",
   "estados_missao": ["ativa", "disponivel", "concluida", "falhou"],
-  "reserva": ["evento", "gera"],
+  "removidos": {
+    "nota": "Saíram na 1.2 (decisão 006): decisão e evento não têm sinal no texto lido nem uso medido. Anotações antigas desses tipos e predicados são ignoradas na validação e na avaliação.",
+    "tipos": ["decisao", "evento"],
+    "predicados": ["gera"]
+  },
   "tipos": {
     "personagem": "Pessoa ou ser com nome próprio e papel na história (inclui NPCs e o protagonista)",
     "criatura": "Monstro ou animal tratado como espécie ou indivíduo nomeado (bestiário)",
     "local": "Região, cidade, construção ou ponto de interesse",
     "missao": "Missão principal, secundária, contrato ou caça ao tesouro",
     "item": "Objeto, arma, armadura, ingrediente, fórmula ou livro",
-    "evento": "Acontecimento da história com começo e fim (cena, ataque, encontro)",
-    "faccao": "Grupo organizado com nome próprio (reino, exército, ordem, escola, organização) ao qual personagens e criaturas pertencem",
-    "decisao": "Escolha do jogador (opção de diálogo ou ação) que pode ter consequências"
+    "faccao": "Grupo organizado com nome próprio (reino, exército, ordem, escola, organização) ao qual personagens e criaturas pertencem"
   },
   "predicados": {
-    "participa_de": {"dominio": ["personagem", "criatura"], "alcance": ["missao", "evento"]},
-    "ocorre_em": {"dominio": ["missao", "evento"], "alcance": ["local"]},
+    "participa_de": {"dominio": ["personagem", "criatura"], "alcance": ["missao"]},
+    "ocorre_em": {"dominio": ["missao"], "alcance": ["local"]},
     "localizado_em": {"dominio": ["personagem", "criatura", "item"], "alcance": ["local"]},
-    "parte_de": {"dominio": ["local", "missao", "decisao", "evento"], "alcance": ["local", "missao"]},
+    "parte_de": {"dominio": ["local", "missao"], "alcance": ["local", "missao"]},
     "concede": {"dominio": ["personagem"], "alcance": ["missao"]},
-    "obtido_em": {"dominio": ["item"], "alcance": ["missao", "evento"]},
-    "gera": {"dominio": ["decisao", "evento"], "alcance": ["evento"]},
+    "obtido_em": {"dominio": ["item"], "alcance": ["missao"]},
     "membro_de": {"dominio": ["personagem", "criatura"], "alcance": ["faccao"]},
     "relacionado_a": {"dominio": ["personagem", "criatura"], "alcance": ["personagem", "criatura"]}
   }

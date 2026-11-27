@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from schema import SIMETRICOS, Anotacao
+from schema import SIMETRICOS, Anotacao, filtrar
 
 
 def norm(s: str) -> str:
@@ -45,8 +45,9 @@ class Grafo(BaseModel):
 
 
 def carregar_anotacoes(pasta: Path) -> list[Anotacao]:
+    """Anotações da pasta, sem o que saiu da ontologia (decisões e eventos de anotações antigas)."""
     arqs = sorted(p for p in pasta.glob("*.json") if p.name != "entidades.json")
-    return [Anotacao(**json.loads(p.read_text(encoding="utf-8"))) for p in arqs]
+    return [Anotacao(**filtrar(json.loads(p.read_text(encoding="utf-8")))[0]) for p in arqs]
 
 
 def fundir(anotacoes: list[Anotacao], canonicos: dict) -> Grafo:

@@ -1,5 +1,6 @@
 """Valida os arquivos do gabarito. Uso: python scripts/validar_gabarito.py [pasta]
-Verifica formato, nomes conhecidos em entidades.json e domínio/alcance dos predicados (src/ontologia.json)."""
+Verifica formato, nomes conhecidos em entidades.json e domínio/alcance dos predicados (src/ontologia.json).
+Anotações de tipos e predicados que saíram da ontologia (decisão e evento na 1.2) são ignoradas e só contadas."""
 import json
 import sys
 import unicodedata
@@ -8,7 +9,7 @@ from typing import get_args
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
-from schema import Anotacao, Predicado, TipoEntidade  # noqa: E402
+from schema import Anotacao, Predicado, TipoEntidade, filtrar  # noqa: E402
 
 ONT = json.loads((RAIZ / "src" / "ontologia.json").read_text(encoding="utf-8"))
 assert set(get_args(Predicado)) == set(ONT["predicados"]), "schema.py e ontologia.json divergem nos predicados"
@@ -22,17 +23,21 @@ def norm(s: str) -> str:
 
 pasta = Path(sys.argv[1] if len(sys.argv) > 1 else "data/gabarito")
 entidades = json.loads((pasta / "entidades.json").read_text(encoding="utf-8"))
-tipo_de = {}
+tipo_de, tipo_bruto = {}, {}
 for nome, v in entidades.items():
+    tipo_bruto[nome] = v.get("tipo")
+    tipo_bruto.update({a: v.get("tipo") for a in v.get("aliases", [])})
     tipo_de[norm(nome)] = v.get("tipo")
     for a in v.get("aliases", []):
         tipo_de[norm(a)] = v.get("tipo")
 
-problemas = 0
+problemas = ignorados = 0
 arquivos = sorted(p for p in pasta.glob("*.json") if p.name != "entidades.json")
 for p in arquivos:
     try:
-        ann = Anotacao(**json.loads(p.read_text(encoding="utf-8")))
+        dados, fora = filtrar(json.loads(p.read_text(encoding="utf-8")), tipo_bruto)
+        ignorados += fora
+        ann = Anotacao(**dados)
     except Exception as e:  # noqa: BLE001
         print(f"[ERRO] {p.name}: {e}")
         problemas += 1
@@ -55,4 +60,5 @@ for p in arquivos:
         if ts not in regra["dominio"] or to not in regra["alcance"]:
             print(f"[AVISO] {p.name}: {r.sujeito} ({ts}) {r.predicado} {r.objeto} ({to}) fora do domínio/alcance")
             problemas += 1
-print(f"{len(arquivos)} arquivo(s) verificados, {problemas} problema(s).")
+print(f"{len(arquivos)} arquivo(s) verificados, {problemas} problema(s)."
+      + (f" {ignorados} anotação(ões) fora da ontologia {ONT['versao']} ignorada(s)." if ignorados else ""))

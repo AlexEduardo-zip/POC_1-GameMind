@@ -5,7 +5,7 @@
 - Detalhes da arquitetura: `docs/arquitetura.md`.
 
 ## Contexto
-A camada de análise (OCR, regras, dicionário, LLM, grafo, vault) existe em Python e depende de Tesseract, OpenCV e FFmpeg. Falta transformá-la em algo que um jogador use sem linha de comando: escolher a pasta onde o jogo grava as capturas, deixar o programa processar o que chega, ver o grafo e abri-lo no Obsidian. O computador-alvo é o do jogador (o de teste tem Ryzen 5 5500, 16 GB e RX 7600 8 GB, `docs/hardware.md`), e o processamento é assíncrono, depois da captura.
+A camada de análise (OCR, regras, dicionário, LLM, grafo, vault) existe em Python e depende de Tesseract, OpenCV e FFmpeg. Falta transformá-la em algo que um jogador use sem linha de comando: escolher a pasta onde o jogo grava as capturas, deixar o programa processar o que chega, ver o grafo e abri-lo no Obsidian. O computador-alvo é o do jogador (o de teste tem Ryzen 5 5500, 16 GB e RX 7600 8 GB), e o processamento é assíncrono, depois da captura.
 
 ## Alternativas consideradas
 | Opção | A favor | Contra |
@@ -23,5 +23,5 @@ A camada de análise (OCR, regras, dicionário, LLM, grafo, vault) existe em Pyt
 
 ## Consequências
 - Dependência nova só para a janela: `PySide6-Essentials` (`requirements-app.txt`). O núcleo e a CLI rodam sem ela.
-- Tesseract e FFmpeg continuam externos. O empacotamento (POC II) precisa levá-los junto ou instalar; o Ollama segue como instalação à parte.
-- O app não desenha nem lista o grafo: a janela mostra a captura em leitura e as notas do vault que vão sendo criadas, e o botão **Abrir no Obsidian** leva à exploração (Graph view e canvas). Atualizado em 2026-10-10 (antes havia uma aba Grafo).
+- Tesseract, FFmpeg e Ollama continuam externos. A versão 0.1.0-beta é uma pasta portátil (PyInstaller); um instalador que os leve junto fica para o POC II.
+- O app não desenha nem lista o grafo: a janela mostra a captura em leitura e as notas do vault que vão sendo criadas, e o botão **Abrir no Obsidian** leva à exploração (Graph view e canvas). 

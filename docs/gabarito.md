@@ -12,7 +12,7 @@ screenshot/clipe ──► anotação à mão ─► gabarito ────┘
 ## Formato
 Um JSON por item, com o nome do arquivo de mídia (`img_004_dialogo.jpg` → `img_004_dialogo.json`): `entidades` (nome, tipo, `subtipo` e `estado` opcionais, evidência visível na tela), `relacoes` (sujeito, predicado, objeto, `rotulo` opcional, evidência), `tipo_tela` e `observacoes`. O esquema é `src/schema.py`, o mesmo que a extração produz; exemplo em `data/gabarito/exemplo/`. Nomes canônicos e aliases ficam em `data/gabarito/entidades.json`.
 
-Tipos e predicados: ontologia 1.1 (`docs/ontologia.md`). Valide com `python scripts/validar_gabarito.py data/gabarito` (formato, nomes, tipos, domínio e alcance dos predicados).
+Tipos e predicados: ontologia 1.2 (`docs/ontologia.md`). O gabarito foi anotado com a 1.1: as 7 decisões continuam nos arquivos e são ignoradas pelo validador e pelo avaliador (decisão 006). Valide com `python scripts/validar_gabarito.py data/gabarito` (formato, nomes, tipos, domínio e alcance dos predicados).
 
 ## Regras de anotação
 1. **Só o que está explícito na tela** (legenda, título de missão, nome em item, mapa). Não anote o que sabe por ter jogado.
@@ -25,14 +25,14 @@ Tipos e predicados: ontologia 1.1 (`docs/ontologia.md`). Valide com `python scri
 8. **Nome igual para tipos diferentes:** a chave é o nome, então a missão que tem o nome de um local leva sufixo: "Kaer Morhen (missão)".
 9. **Personagem sem nome escrito não se anota,** mesmo reconhecido pelo rosto. Vale o nome na legenda ("Geralt: ..."), no objetivo ("Siga o Vesemir"), na lista ou no texto de glossário. (Exceção confirmada: `vid_033`.)
 10. **Menção conta:** nome próprio citado em legenda, objetivo ou texto é entidade, mesmo que a pessoa não apareça.
-11. **Decisão:** anota-se a opção escolhida, deduzida da fala seguinte; as outras ficam em `observacoes`. O nome é o texto da opção, sem reticências.
+11. **Decisão (só na 1.1, hoje ignorada):** anotava-se a opção escolhida, deduzida da fala seguinte.
 12. **Fora de escopo:** Gwent e cartas, categorias do bestiário, rótulos de espaços e equipamento em uso no inventário.
 13. **HUD:** o título amarelo é o nome da missão; o texto abaixo é o objetivo.
 14. **Facção:** `faccao` para o grupo com nome escrito (Nilfgaard, Caçada Selvagem, Exército Imperial, Escola do Lobo, Cavaleiros Negros). `membro_de` só se o texto afirma o pertencimento; relações entre facções não se anotam.
 
 ## Como a comparação funciona
 - Entidade acerta se o **nome canônico** (após aliases, sem acento nem maiúsculas) e o **tipo** coincidem (`--sem-tipo` ignora o tipo). Relação acerta se sujeito, predicado e objeto coincidem; `relacionado_a` é simétrica.
-- **Precisão** = acertos entre o previsto; **revocação** = acertos entre o esperado; **F1** = média harmônica. O total é micro; o avaliador também imprime a quebra por tipo de entidade, por predicado e por tipo de tela, com a **média simples entre tipos**, e relata `evento` e `gera` (em reserva) à parte. Reporte sempre o micro junto com a média simples: o glossário repete muitas anotações de personagem e domina o micro.
+- **Precisão** = acertos entre o previsto; **revocação** = acertos entre o esperado; **F1** = média harmônica. O total é micro; o avaliador também imprime a quebra por tipo de entidade, por predicado e por tipo de tela, com a **média simples entre tipos**; o que saiu da ontologia é ignorado dos dois lados. Reporte sempre o micro junto com a média simples: o glossário repete muitas anotações de personagem e domina o micro.
 - `--csv-quebras arquivo.csv` grava as quebras; `--sem-quebras` imprime só o total.
 
 ## O que há no gabarito
