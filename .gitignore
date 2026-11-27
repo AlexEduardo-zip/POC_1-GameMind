@@ -12,15 +12,13 @@ vault_output/*
 .env
 grafo.json
 .obsidian/
-jogos/
-# Saídas de eval/ ficam fora, menos as da rodada geral (conjunto all, 133 mídias)
-eval/predicoes/*
-!eval/predicoes/all_sem_ia/
-!eval/predicoes/all_com_ia/
+# jogos/ fica fora, menos o vault da leitura de referência (Witcher 3 Remastered, 120 capturas)
+jogos/*
+!jogos/The Witcher 3 Wild Hunt — Remastered/
+jogos/The Witcher 3 Wild Hunt — Remastered/*
+!jogos/The Witcher 3 Wild Hunt — Remastered/vault/
+eval/predicoes/
 eval/resultado_*.json
-!eval/resultado_all.json
-eval/vaults/*
-!eval/vaults/all_sem_ia/
-!eval/vaults/all_com_ia/
+eval/vaults/
 build/
 dist/
